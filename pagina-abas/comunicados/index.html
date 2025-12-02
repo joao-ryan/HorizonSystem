@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicados - Sistema RH</title>
+
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Quill (editor de texto) -->
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="/Horizon-frontend/global.css">
+
+  <!--css do menu-->
+  <link rel="stylesheet" href="/Horizon-frontend/menu-lateral/index.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/comunicados/style/comunicados.css">
+</head>
+
+<body>
+
+  <!-- Navbar Global -->
+  <nav id="navbar-container"></nav>
+  <link rel="stylesheet" href="../../navbar/index.css">
+  <script src="../../navbar/index.js"></script>
+
+  <!--Menu lateral para todas as pags-->
+  <aside class="sidebar" id="sidebar">
+    <!-- Cabeçalho e Logo -->
+    <header class="sidebar-header">
+      <div class="logo-container">
+        <!-- Ícone simulando o logo de uma empresa/RH -->
+        <i class="bi bi-kanban" id="logo-symbol"></i>
+        <span class="logo-text">Horizon</span>
+      </div>
+    </header>
+
+    <!-- Barra de Pesquisa -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar no sistema...">
+    </div>
+
+    <!-- Menu de Navegação Principal (Itens de RH) -->
+    <nav class="main-menu">
+      <ul>
+        <!-- Dashboard -->
+        <li><a href="/Horizon-frontend/pagina-abas/dashboard/src/assets/index.html" target="_self"><i
+              class="fas fa-chart-line"></i>
+            <span>Dashboard</span></a></li>
+        <!-- Comunicados -->
+        <li class="active"><a href="/Horizon-frontend/pagina-abas/comunicados/index.html" target="_self"><i
+              class="fas fa-bullhorn"></i> <span>Comunicados</span></a></li>
+        <!-- Todos os Feedbacks -->
+        <li><a href="/Horizon-frontend/pagina-abas/feedbacks/src/feedback.html"><i class="fas fa-comments"></i>
+            <span>Todos os Feedbacks</span></a></li>
+
+        <!-- Relatórios -->
+        <li><a href="/Horizon-frontend/pagina-abas/relatorios/src/relatorios.html"><i class="fas fa-file-alt"></i>
+            <span>Relatórios</span></a></li>
+
+        <!-- Usuários -->
+        <li><a href="/Horizon-frontend/pagina-abas/usuarios/src/usuarios.html"><i class="fas fa-user-friends"></i>
+            <span>Usuários</span></a></li>
+
+        <!-- PDI -->
+        <li><a href="/Horizon-frontend/pagina-abas/PDI/src/pdi.html"><i class="fas fa-bullseye"></i>
+            <span>PDI</span></a></li>
+
+        <!-- Meu Feedback -->
+        <li><a href="/Horizon-frontend/pagina-abas/meu-feedback/src/meufeedback.html"><i
+              class="fas fa-comment-dots"></i> <span>Meu Feedback</span></a></li>
+        <!-- Editar meu perfil -->
+        <li><a href="/Horizon-frontend/pagina-abas/editar-perfil/src/editar.html"><i class="fas fa-user-cog"></i>
+            <span>Editar perfil</span></a></li>
+      </ul>
+    </nav>
+
+
+    <div class="separator"></div>
+
+
+    <!-- Configurações e Rodapé -->
+    <footer class="sidebar-footer">
+      <!-- Configurações -->
+      <div class="config-item">
+        <a href="#"><i class="fas fa-cogs"></i> <span class="config-text">Configurações</span></a>
+      </div>
+
+    </footer>
+  </aside>
+
+
+
+  <div class="comunicados-container">
+
+    <!-- Cabeçalho -->
+    <header class="header-comunicados">
+      <h1><i class="bi bi-megaphone"></i> Comunicados</h1>
+      <button id="btnNovoComunicado" class="btn-primario">
+        <i class="bi bi-plus-circle"></i> Novo Comunicado
+      </button>
+    </header>
+
+    <p class="descricao">Acompanhe os avisos e comunicados corporativos da empresa.</p>
+    <hr>
+
+    <!-- Busca -->
+    <div class="barra-busca">
+      <input type="text" id="buscarInput" placeholder="Buscar comunicado...">
+      <button id="btnBuscar"><i class="bi bi-search"></i></button>
+    </div>
+
+    <!-- Abas -->
+    <div class="abas">
+      <button class="aba ativa" data-filtro="todos">Todos</button>
+      <button class="aba" data-filtro="nao-lidos">Não Lidos</button>
+      <button class="aba" data-filtro="lidos">Lidos</button>
+    </div>
+
+    <hr>
+
+    <!-- Lista de Comunicados -->
+    <section id="listaComunicados" class="lista-comunicados">
+      <!-- Exemplo de card -->
+      <!--
+      <div class="card-comunicado">
+        <h3>Título do comunicado</h3>
+        <p>Prévia do conteúdo do comunicado...</p>
+        <div class="acoes-card">
+          <button class="btn-visualizar"><i class="bi bi-eye"></i> Visualizar</button>
+          <button class="btn-excluir"><i class="bi bi-trash"></i> Excluir</button>
+        </div>
+        <small class="visualizacoes"><i class="bi bi-people"></i> Visualizado por 12 pessoas</small>
+      </div>
+      -->
+    </section>
+  </div>
+
+  <!-- Modal: Novo Comunicado -->
+  <div id="modalNovoComunicado" class="modal">
+    <div class="modal-content">
+      <fieldset>
+        <legend><i class="bi bi-pencil-square"></i> Novo Comunicado</legend>
+
+        <!-- Título -->
+        <label for="tituloComunicado">Título</label>
+        <input type="text" id="tituloComunicado" placeholder="Título do comunicado">
+
+        <!-- Toolbar -->
+        <label>Conteúdo</label>
+        <div class="toolbar-formatacao">
+          <button data-cmd="bold" title="Negrito"><i class="bi bi-type-bold"></i></button>
+          <button data-cmd="italic" title="Itálico"><i class="bi bi-type-italic"></i></button>
+          <button data-cmd="underline" title="Sublinhado"><i class="bi bi-type-underline"></i></button>
+          <button data-cmd="strikeThrough" title="Tachado"><i class="bi bi-type-strikethrough"></i></button>
+          <button data-cmd="superscript" title="Sobrescrito"><i class="bi bi-superscript"></i></button>
+          <button data-cmd="subscript" title="Subscrito"><i class="bi bi-subscript"></i></button>
+          <button data-cmd="insertOrderedList" title="Lista numerada"><i class="bi bi-list-ol"></i></button>
+          <button data-cmd="insertUnorderedList" title="Lista com marcadores"><i class="bi bi-list-ul"></i></button>
+          <button data-cmd="justifyLeft" title="Alinhar à esquerda"><i class="bi bi-text-left"></i></button>
+          <button data-cmd="justifyCenter" title="Centralizar"><i class="bi bi-text-center"></i></button>
+          <button data-cmd="justifyRight" title="Alinhar à direita"><i class="bi bi-text-right"></i></button>
+          <button data-cmd="justifyFull" title="Justificar texto"><i class="bi bi-justify"></i></button>
+          <button data-cmd="formatBlock" data-value="blockquote" title="Citação"><i
+              class="bi bi-blockquote-left"></i></button>
+          <button data-cmd="createLink" title="Inserir link"><i class="bi bi-link-45deg"></i></button>
+          <button data-cmd="removeFormat" title="Remover formatação"><i class="bi bi-eraser"></i></button>
+          <input type="color" id="colorPicker" title="Cor do texto">
+          <input type="color" id="bgColorPicker" title="Cor de fundo do texto">
+        </div>
+
+        <!-- Área de Edição -->
+        <div id="conteudoComunicado" contenteditable="true" class="editor-texto"
+          placeholder="Digite o comunicado aqui..."></div>
+
+        <!-- Enviar para -->
+        <div class="campo-setores">
+          <label for="setorComunicado">Enviar para:</label>
+          <select id="setorComunicado" multiple>
+            <option value="todos">Todos os setores</option>
+            <option value="rh">Recursos Humanos</option>
+            <option value="financeiro">Financeiro</option>
+            <option value="ti">Tecnologia da Informação</option>
+            <option value="marketing">Marketing</option>
+            <option value="diretoria">Diretoria</option>
+          </select>
+          <small class="dica">Segure Ctrl (ou Cmd no Mac) para selecionar múltiplos setores.</small>
+        </div>
+
+        <!-- Botões -->
+        <div class="botoes-modal">
+          <button id="btnCancelar" class="btn-cancelar"><i class="bi bi-x-circle"></i> Cancelar</button>
+          <button id="btnPublicar" class="btn-publicar"><i class="bi bi-send-fill"></i> Publicar</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <!-- Modal: Visualizar Comunicado -->
+  <div id="modalVisualizar" class="modal">
+    <div class="modal-content">
+      <fieldset>
+        <legend><i class="bi bi-eye"></i> Visualizar Comunicado</legend>
+        <h2 id="visualizarTitulo"></h2>
+        <p id="visualizarConteudo"></p>
+        <small id="visualizarInfo"><i class="bi bi-people"></i> Visualizado por 0 pessoas</small>
+        <div class="botoes-modal">
+          <button id="btnFecharVisualizar" class="btn-cancelar"><i class="bi bi-x-circle"></i> Fechar</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/quill@1.3.6/dist/quill.min.js"></script>
+  <script src="js/comunicados.js"></script>
+
+  <!--Conectar com menu-->
+</body>
+
+</html>

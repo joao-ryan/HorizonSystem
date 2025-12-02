@@ -1,0 +1,611 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+/* --- Estilos Globais e Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  margin: 0;
+  /* Mantém o gradiente de fundo, mas aplica-o ao app-background para deixar o menu lateral livre */
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  min-height: 100vh;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 30px;
+  font-size: 1.05rem;
+}
+
+/* O .container original foi substituído por .main-content em um layout de barra lateral */
+.main-content {
+  background-color: #fbfcff;
+  width: 100%;
+  /* Altura ajustada para o conteúdo */
+  margin: 0 auto;
+  padding: 3rem;
+  border-radius: 12px;
+  min-height: calc(100vh - 60px);
+  /* Ajuste com base na sua navbar */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilo para o Wrapper do Conteúdo Principal, assumindo que ele está ao lado do menu lateral */
+.app-background {
+  margin-left: 260px;
+  max-width: 1300px;
+  width: 100%;
+  position: relative;
+  top: 5rem;
+  right: 8rem;
+  /* Assumindo uma largura de sidebar de 250px + um pequeno padding */
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  min-height: 100vh;
+}
+
+/* --- Cabeçalho da Página (Page Header) --- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 5px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* --- Ferramentas e Lista de Feedbacks (Adaptação da Seção de Busca/Lista) --- */
+.feedback-tools {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 30px;
+  border: 1px solid #f0f0f0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: #f9fafb;
+  margin-bottom: 25px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* --- Abas de Listagem --- */
+.feedback-list-tabs {
+  display: flex;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 25px;
+}
+
+.list-tab-btn {
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6b7280;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  /* Para ficar sobre a linha de baixo */
+}
+
+.list-tab-btn:hover {
+  color: #4b5563;
+}
+
+.list-tab-btn.active {
+  color: #667eea;
+  border-bottom: 3px solid #667eea;
+}
+
+/* --- Conteúdo da Lista de Feedbacks (Vazio por Padrão) --- */
+.feedback-list-content {
+  min-height: 200px;
+  /* Para dar espaço ao estado vazio */
+}
+
+/* --- Estado Vazio (Empty State) --- */
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: #6b7280;
+}
+
+.pencil-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pencil-icon i {
+  font-size: 2.5rem;
+  color: #667eea;
+  opacity: 0.8;
+}
+
+.empty-message-heading {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 5px;
+}
+
+.empty-message-subtext {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+
+/* --- Estilos do Modal (Novo Feedback) --- */
+
+/* Sobreposição Escura */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Container Principal do Modal */
+.feedback-container {
+  background-color: #ffffff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.modal-overlay.open .feedback-container {
+  transform: scale(1);
+}
+
+/* Cabeçalho do Modal */
+.feedback-container .feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #fbfcff 0%, #f9fafb 100%);
+}
+
+.feedback-container .feedback-header h2 {
+  font-size: 1.5rem;
+  color: #1f2937;
+  font-weight: 700;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #ef4444;
+}
+
+/* --- Abas do Modal --- */
+.tabs {
+  padding: 30px;
+}
+
+.tab-list {
+  display: flex;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 25px;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6b7280;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab-btn:hover {
+  color: #4b5563;
+}
+
+.tab-btn.active {
+  color: #667eea;
+  border-bottom: 3px solid #667eea;
+}
+
+.tab-content {
+  display: none;
+  padding-top: 10px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* --- Formulário de Informações --- */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background: #f9fafb;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%239ca3af' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 1.2em;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group.row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-group.row .input-group {
+  flex: 1;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  accent-color: #667eea;
+}
+
+.checkbox-group label {
+  font-weight: 500;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* --- Ações do Formulário (Informações) --- */
+.form-actions-info {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 30px;
+}
+
+.btn-cancelar {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-cancelar:hover {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.btn-proximo {
+  /* Reutiliza o estilo do btn-primary */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+.btn-proximo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* --- Avaliações por Competência --- */
+.competency-evaluation h3 {
+  font-size: 1.3rem;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.competency-evaluation p {
+  color: #6b7280;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.competency-list {
+  display: grid;
+  gap: 25px;
+}
+
+.competency-item {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  transition: border-color 0.3s;
+}
+
+.competency-item:hover {
+  border-color: #667eea;
+}
+
+.competency-item h4 {
+  font-size: 1.1rem;
+  color: #1f2937;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.competency-item p {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.rating {
+  font-size: 1.5rem;
+  color: #ffc107;
+  /* Cor das estrelas (amarelo) */
+}
+
+.rating i {
+  cursor: pointer;
+  margin-right: 5px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.rating i.fas {
+  color: #ffc107;
+  /* Estrela preenchida */
+}
+
+.rating i.far {
+  color: #d1d5db;
+  /* Estrela vazia */
+}
+
+/* --- Ações do Formulário (Avaliações) --- */
+.form-actions-avaliacoes {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 30px;
+}
+
+.btn-voltar {
+  /* Reutiliza o estilo de botão secundário */
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-voltar:hover {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.btn-enviar {
+  /* Reutiliza o estilo do btn-primary */
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+}
+
+.btn-enviar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* --- Responsividade --- */
+@media (max-width: 1200px) {
+  .app-background {
+    margin-left: 80px;
+    /* Ajusta a margem para sidebar fechada ou menor */
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-background {
+    margin-left: 0;
+    /* Remove a margem para tela cheia em mobile */
+    padding: 10px;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .page-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .feedback-tools {
+    padding: 20px;
+  }
+
+  .feedback-list-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .list-tab-btn {
+    flex-shrink: 0;
+  }
+
+  /* Modal */
+  .feedback-container {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .feedback-container .feedback-header {
+    padding: 15px 20px;
+  }
+
+  .tabs {
+    padding: 20px;
+  }
+
+  .form-group.row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-actions-info,
+  .form-actions-avaliacoes {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .btn-cancelar,
+  .btn-proximo,
+  .btn-voltar,
+  .btn-enviar {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Horizon RH</title>
+
+  <!-- Fontes e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- CSS do Dashboard (Modularizado) -->
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/dashboard/src/styles/main.css">
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/dashboard/src/styles/layout.css">
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/dashboard/src/styles/components.css">
+
+  <!-- CSS do Menu Lateral (Global) -->
+  <link rel="stylesheet" href="/Horizon-frontend/menu-lateral/index.css">
+</head>
+
+<body>
+
+  <!-- Navbar Global -->
+  <nav id="navbar-container"></nav>
+  <link rel="stylesheet" href="/Horizon-frontend/navbar/index.css">
+  <script src="../../../../navbar/index.js"></script>
+
+  <!-- Container do Menu Lateral (Carregado via JS) -->
+  <aside class="sidebar" id="sidebar">
+    <!-- O conteúdo será injetado aqui pelo loadMenu.js -->
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-content">
+
+    <!-- Header do Dashboard -->
+    <header class="dashboard-header">
+      <div class="header-title">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <div>
+          <h1>Dashboard Corporativo</h1>
+          <p>Boa noite, visitante! Seu painel está atualizado.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" onclick="window.location.reload()">
+          <i class="bi bi-arrow-clockwise"></i> Atualizar
+        </button>
+        <button class="btn-success">
+          <i class="bi bi-file-earmark-spreadsheet"></i> Exportar
+        </button>
+        <div class="date-filter">
+          <select>
+            <option>Este Mês</option>
+            <option>Mês Passado</option>
+            <option>Este Ano</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cards de KPI -->
+    <section class="kpi-grid">
+      <!-- Card 1: Receitas -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-box bg-green">
+            <i class="bi bi-wallet2"></i>
+          </div>
+          <span class="kpi-label">Receitas</span>
+        </div>
+        <div class="kpi-body">
+          <h2 id="kpi-receitas">R$ 57.298,00</h2>
+          <div class="progress-bar">
+            <div class="progress-fill bg-green" style="width: 75%"></div>
+          </div>
+          <div class="kpi-footer">
+            <span class="badge-success">+12.5%</span>
+            <span class="text-muted">vs mês anterior</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Despesas -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-box bg-red">
+            <i class="bi bi-cart-x"></i>
+          </div>
+          <span class="kpi-label">Despesas</span>
+        </div>
+        <div class="kpi-body">
+          <h2 id="kpi-despesas">R$ 37.896,00</h2>
+          <div class="progress-bar">
+            <div class="progress-fill bg-red" style="width: 45%"></div>
+          </div>
+          <div class="kpi-footer">
+            <span class="badge-danger">+8.3%</span>
+            <span class="text-muted">vs mês anterior</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Saldo Líquido -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-box bg-blue">
+            <i class="bi bi-piggy-bank"></i>
+          </div>
+          <span class="kpi-label">Saldo Líquido</span>
+        </div>
+        <div class="kpi-body">
+          <h2 id="kpi-saldo">R$ 19.402,00</h2>
+          <div class="progress-bar">
+            <div class="progress-fill bg-blue" style="width: 60%"></div>
+          </div>
+          <div class="kpi-footer">
+            <span class="badge-success">+15.2%</span>
+            <span class="text-muted">vs mês anterior</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Investimentos -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <div class="icon-box bg-orange">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+          <span class="kpi-label">Investimentos</span>
+        </div>
+        <div class="kpi-body">
+          <h2 id="kpi-investimentos">R$ 21.459,00</h2>
+          <div class="progress-bar">
+            <div class="progress-fill bg-orange" style="width: 30%"></div>
+          </div>
+          <div class="kpi-footer">
+            <span class="badge-success">+22.1%</span>
+            <span class="text-muted">vs mês anterior</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Gráficos -->
+    <section class="charts-grid">
+      <!-- Gráfico de Linha -->
+      <div class="chart-card large">
+        <div class="chart-header">
+          <h3><i class="bi bi-activity"></i> Evolução Financeira</h3>
+          <div class="chart-actions">
+            <button class="btn-icon"><i class="bi bi-calendar3"></i></button>
+            <button class="btn-icon"><i class="bi bi-three-dots"></i></button>
+          </div>
+        </div>
+        <div class="chart-body">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Gráfico de Rosca -->
+      <div class="chart-card small">
+        <div class="chart-header">
+          <h3><i class="bi bi-pie-chart"></i> Distribuição por Categoria</h3>
+          <button class="btn-icon"><i class="bi bi-three-dots"></i></button>
+        </div>
+        <div class="chart-body">
+          <canvas id="departmentChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela de Transações -->
+    <section class="transactions-section">
+      <div class="section-header">
+        <h3>Transações Recentes</h3>
+        <a href="#" class="link-view-all">Ver todas</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>Tipo</th>
+              <th>Data</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-table-body">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts do Menu Lateral -->
+  <script src="../../../../menu-lateral/loadMenu.js"></script>
+  <script src="../../../../menu-lateral/index.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Scripts do Dashboard -->
+  <script src="../../../../pagina-abas/dashboard/src/js/dados.js"></script>
+  <script src="../../../../pagina-abas/dashboard/src/js/dashboard.js"></script>
+
+</body>
+
+</html>

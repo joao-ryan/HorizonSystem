@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="/Horizon-frontend/global.css">
+  <title>Meus Feedbacks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/meu-feedback/style/myFeedback.css">
+  <!--css do menu-->
+  <link rel="stylesheet" href="/Horizon-frontend/menu-lateral/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+  <!-- Navbar Global -->
+  <nav id="navbar-container"></nav>
+  <link rel="stylesheet" href="/Horizon-frontend/navbar/index.css">
+  <script src="../../../navbar/index.js"></script>
+
+
+  <aside class="sidebar" id="sidebar">
+    <!-- Cabeçalho e Logo -->
+    <header class="sidebar-header">
+      <div class="logo-container">
+        <!-- Ícone simulando o logo de uma empresa/RH -->
+        <i class="bi bi-kanban" id="logo-symbol"></i>
+        <span class="logo-text">Horizon</span>
+      </div>
+    </header>
+
+    <!-- Barra de Pesquisa -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar no sistema...">
+    </div>
+
+    <!-- Menu de Navegação Principal (Itens de RH) -->
+    <nav class="main-menu">
+      <ul>
+        <!-- Comunicados -->
+        <li class="active"><a href="/Horizon-frontend/pagina-abas/comunicados/index.html"><i
+              class="fas fa-bullhorn"></i> <span>Comunicados</span></a></li>
+
+        <!-- Todos os Feedbacks -->
+        <li><a href="/Horizon-frontend/pagina-abas/feedbacks/src/feedback.html"><i class="fas fa-comments"></i>
+            <span>Todos os Feedbacks</span></a></li>
+
+        <!-- Relatórios -->
+        <li><a href="/Horizon-frontend/pagina-abas/relatorios/src/relatorios.html"><i class="fas fa-file-alt"></i>
+            <span>Relatórios</span></a></li>
+
+        <!-- Usuários -->
+        <li><a href="/Horizon-frontend/pagina-abas/usuarios/src/usuarios.html"><i class="fas fa-user-friends"></i>
+            <span>Usuários</span></a></li>
+
+        <!-- PDI -->
+        <li><a href="/Horizon-frontend/pagina-abas/PDI/src/pdi.html"><i class="fas fa-bullseye"></i>
+            <span>PDI</span></a></li>
+
+        <!-- Meu Feedback -->
+        <li><a href="/Horizon-frontend/pagina-abas/meu-feedback/src/meufeedback.html"><i
+              class="fas fa-comment-dots"></i> <span>Meu Feedback</span></a></li>
+
+        <!-- Editar meu perfil -->
+        <li><a href="/Horizon-frontend/pagina-abas/editar-perfil/src/editar.html"><i class="fas fa-user-cog"></i>
+            <span>Editar perfil</span></a></li>
+      </ul>
+    </nav>
+
+
+    <div class="separator"></div>
+
+
+    <!-- Configurações e Rodapé -->
+    <footer class="sidebar-footer">
+      <!-- Configurações -->
+      <div class="config-item">
+        <a href="#"><i class="fas fa-cogs"></i> <span class="config-text">Configurações</span></a>
+      </div>
+
+      <!-- Switch de Tema -->
+      <div class="theme-switch-container">
+        <i class="fas fa-moon"></i>
+        <span class="theme-text">Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="dark-mode-toggle" checked> <span class="slider round"></span>
+        </label>
+      </div>
+    </footer>
+  </aside>
+
+
+
+
+  <div class="app-background">
+    <div class="main-content">
+      <header class="page-header">
+        <div class="header-left">
+          <h1>Meus Feedbacks</h1>
+          <p class="subtitle">Visualize e gerencie seus feedbacks.</p>
+        </div>
+        <button id="open-modal-btn" class="btn-primary">
+          + Novo Feedback
+        </button>
+      </header>
+
+      <div class="feedback-tools">
+        <input type="text" placeholder="Buscar feedback..." class="search-input">
+
+        <div class="feedback-list-tabs">
+          <button class="list-tab-btn active">Feedbacks Recebidos</button>
+          <button class="list-tab-btn">Feedbacks Enviados</button>
+        </div>
+
+        <div class="feedback-list-content">
+          <div class="empty-state">
+            <div class="pencil-icon">
+              <i class="fa-solid fa-file-pen"></i>
+            </div>
+            <p class="empty-message-heading">Nenhum feedback encontrado.</p>
+            <p class="empty-message-subtext">Envie um feedback para alguém!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="feedback-modal">
+    <div class="feedback-container">
+      <header class="feedback-header">
+        <h2>Novo Feedback</h2>
+        <button class="close-btn" data-action="close">×</button>
+      </header>
+
+      <div class="tabs">
+        <div class="tab-list">
+          <button class="tab-btn active" data-tab="informacoes">Informações</button>
+          <button class="tab-btn" data-tab="avaliacoes">Avaliações</button>
+        </div>
+
+        <div class="tab-content active" id="informacoes">
+          <form id="info-form">
+            <div class="form-group row">
+              <div class="input-group">
+                <label for="destinatario"> Destinatário</label>
+                <select id="destinatario" required>
+                  <option value="">Escolha um usuário...</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="tipo-feedback"> Tipo de Feedback</label>
+                <select id="tipo-feedback" required>
+                  <option>Feedback Positivo</option>
+                  <option>Feedback de Melhoria</option>
+                  <option>Avaliação Anual</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label for="assunto"> Assunto</label><input type="text" id="assunto"
+                placeholder="Ex: Desempenho no projeto X" required></div>
+            <div class="form-group"><label for="pontos-fortes"> Pontos Fortes</label><textarea id="pontos-fortes"
+                rows="3" placeholder="Descreva os pontos fortes observados..." required></textarea></div>
+            <div class="form-group"><label for="pontos-melhoria"> Pontos de Melhoria</label><textarea
+                id="pontos-melhoria" rows="3" placeholder="Descreva os pontos que podem ser melhorados..."
+                required></textarea></div>
+            <div class="form-group"><label for="acoes-recomendadas"> Ações Recomendadas</label><textarea
+                id="acoes-recomendadas" rows="3" placeholder="Sugira ações para desenvolvimento..." required></textarea>
+            </div>
+            <div class="checkbox-group"><input type="checkbox" id="anonimo"><label for="anonimo">Enviar feedback
+                anonimamente</label></div>
+          </form>
+          <div class="form-actions-info">
+            <button class="btn-cancelar" data-action="close">Cancelar</button>
+            <button class="btn-proximo" data-next-tab="avaliacoes">Próximo: Avaliações</button>
+          </div>
+        </div>
+
+        <div class="tab-content" id="avaliacoes">
+          <div class="competency-evaluation">
+            <h3>Avaliação por Competências</h3>
+            <p>Avalie o colaborador nas seguintes competências em uma escala de 1 a 5 estrelas.</p>
+            <div class="competency-list">
+              <div class="competency-item">
+                <h4>Comunicação</h4>
+                <p>Capacidade de se expressar de forma clara e eficaz, tanto verbalmente quanto por escrito.</p>
+                <div class="rating" data-competency="comunicacao"><i class="far fa-star"></i><i
+                    class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i
+                    class="far fa-star"></i></div>
+              </div>
+              <div class="competency-item">
+                <h4>Produtividade</h4>
+                <p>Eficiência na execução de tarefas, cumprimento de prazos e qualidade das entregas.</p>
+                <div class="rating" data-competency="produtividade"><i class="far fa-star"></i><i
+                    class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i
+                    class="far fa-star"></i></div>
+              </div>
+              <div class="competency-item">
+                <h4>Trabalho em Equipe</h4>
+                <p>Capacidade de colaborar, compartilhar conhecimento e contribuir para o sucesso da equipe.</p>
+                <div class="rating" data-competency="trabalho-em-equipe"><i class="far fa-star"></i><i
+                    class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i
+                    class="far fa-star"></i></div>
+              </div>
+              <div class="competency-item">
+                <h4>Resolução de Problemas</h4>
+                <p>Habilidade para identificar, analisar e resolver problemas de forma eficaz.</p>
+                <div class="rating" data-competency="resolucao-problemas"><i class="far fa-star"></i><i
+                    class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i
+                    class="far fa-star"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions-avaliacoes">
+            <button class="btn-voltar" data-prev-tab="informacoes">Voltar</button>
+            <button class="btn-enviar" onclick="alert('Feedback Enviado!')">Enviar Feedback</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/pagina-abas/meu-feedback/js/meufeedback.js"></script>
+</body>
+
+</html>

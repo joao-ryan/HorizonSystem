@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todos os Feedbacks - Horizon RH</title>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- CSS Global -->
+  <link rel="stylesheet" href="../../../global.css">
+
+  <!-- CSS do Menu Lateral -->
+  <link rel="stylesheet" href="../../../menu-lateral/index.css">
+
+  <!-- CSS da Navbar -->
+  <link rel="stylesheet" href="../../../navbar/index.css">
+
+  <!-- CSS da Página -->
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/feedbacks/style/feedback.css">
+</head>
+
+<body>
+  <!-- Navbar Global -->
+  <nav id="navbar-container"></nav>
+  <script src="../../../navbar/index.js"></script>
+
+  <!-- Menu lateral -->
+  <aside class="sidebar" id="sidebar">
+    <!-- O conteúdo será injetado aqui pelo loadMenu.js -->
+  </aside>
+
+  <div class="container">
+    <h1 class="animate__animated animate__fadeInDown">Todos os Feedbacks</h1>
+    <p class="subtitle animate__animated animate__fadeInUp">
+      Visualize e gerencie todos os feedbacks da organização.
+    </p>
+
+    <!-- Barra de busca -->
+    <div class="search-box animate__animated animate__fadeIn">
+      <input type="text" id="searchInput" placeholder="Buscar feedbacks..." />
+      <button id="searchBtn">
+        <i class="bi bi-search"></i> Buscar
+      </button>
+    </div>
+
+    <!-- Cards de Estatísticas -->
+    <div class="stats">
+      <div class="card">
+        <div class="icon blue"><i class="bi bi-chat-dots"></i></div>
+        <h3>Total de Feedbacks</h3>
+        <div class="value" id="totalFeedbacks">0</div>
+        <div class="percent">Feedbacks cadastrados</div>
+      </div>
+
+      <div class="card">
+        <div class="icon green"><i class="bi bi-hand-thumbs-up"></i></div>
+        <h3>Feedbacks Positivos</h3>
+        <div class="value" id="positiveFeedbacks">0</div>
+        <div class="percent" id="percentPositivos">0% do total</div>
+      </div>
+
+      <div class="card">
+        <div class="icon orange"><i class="bi bi-exclamation-triangle"></i></div>
+        <h3>Feedbacks Construtivos</h3>
+        <div class="value" id="constructiveFeedbacks">0</div>
+        <div class="percent" id="percentConstrutivos">0% do total</div>
+      </div>
+    </div>
+
+    <!-- Lista de Feedbacks -->
+    <div class="feedback-list">
+      <h2>Lista de Feedbacks</h2>
+      <div id="feedbackContainer">
+        <!-- Os feedbacks serão renderizados aqui pelo JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../../menu-lateral/loadMenu.js"></script>
+  <script src="../js/feedback.js"></script>
+</body>
+
+</html>

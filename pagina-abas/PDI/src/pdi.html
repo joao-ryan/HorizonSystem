@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="/Horizon-frontend/global.css">
+  <title>Todos os PDIs - Gerenciamento de Desenvolvimento</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <!--css do menu-->
+  <link rel="stylesheet" href="/Horizon-frontend/menu-lateral/index.css">
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/PDI/style/PDI.css">
+</head>
+
+<body>
+  <!-- Navbar Global -->
+  <nav id="navbar-container"></nav>
+  <link rel="stylesheet" href="/Horizon-frontend/navbar/index.css">
+  <script src="../../../navbar/index.js"></script>
+
+  <aside class="sidebar" id="sidebar">
+    <!-- Cabeçalho e Logo -->
+    <header class="sidebar-header">
+      <div class="logo-container">
+        <!-- Ícone simulando o logo de uma empresa/RH -->
+        <i class="bi bi-kanban" id="logo-symbol"></i>
+        <span class="logo-text">Horizon</span>
+      </div>
+    </header>
+
+    <!-- Barra de Pesquisa -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar no sistema...">
+    </div>
+
+    <!-- Menu de Navegação Principal (Itens de RH) -->
+    <nav class="main-menu">
+      <ul>
+        <!-- Comunicados -->
+        <li class="active"><a href="/Horizon-frontend/pagina-abas/comunicados/index.html"><i
+              class="fas fa-bullhorn"></i> <span>Comunicados</span></a></li>
+
+        <!-- Todos os Feedbacks -->
+        <li><a href="/Horizon-frontend/pagina-abas/feedbacks/src/feedback.html"><i class="fas fa-comments"></i>
+            <span>Todos os Feedbacks</span></a></li>
+
+        <!-- Relatórios -->
+        <li><a href="/Horizon-frontend/pagina-abas/relatorios/src/relatorios.html"><i class="fas fa-file-alt"></i>
+            <span>Relatórios</span></a></li>
+
+        <!-- Usuários -->
+        <li><a href="/Horizon-frontend/pagina-abas/usuarios/src/usuarios.html"><i class="fas fa-user-friends"></i>
+            <span>Usuários</span></a></li>
+
+        <!-- PDI -->
+        <li><a href="/Horizon-frontend/pagina-abas/PDI/src/pdi.html"><i class="fas fa-bullseye"></i>
+            <span>PDI</span></a></li>
+
+        <!-- Meu Feedback -->
+        <li><a href="/Horizon-frontend/pagina-abas/meu-feedback/src/meufeedback.html"><i
+              class="fas fa-comment-dots"></i> <span>Meu Feedback</span></a></li>
+
+        <li><a href="/Horizon-frontend/pagina-abas/editar-perfil/src/editar.html"><i class="fas fa-user-cog"></i>
+            <span>Editar perfil</span></a></li>
+      </ul>
+    </nav>
+
+
+    <div class="separator"></div>
+
+
+    <!-- Configurações e Rodapé -->
+    <footer class="sidebar-footer">
+      <!-- Configurações -->
+      <div class="config-item">
+        <a href="#"><i class="fas fa-cogs"></i> <span class="config-text">Configurações</span></a>
+      </div>
+
+      <!-- Switch de Tema -->
+      <div class="theme-switch-container">
+        <i class="fas fa-moon"></i>
+        <span class="theme-text">Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="dark-mode-toggle" checked> <span class="slider round"></span>
+        </label>
+      </div>
+    </footer>
+  </aside>
+
+
+
+
+  <div class="container">
+
+    <header class="page-header">
+      <h1>Todos os PDIs</h1>
+      <button class="btn btn-primary" id="open-new-pdi-modal">
+        <i class="fas fa-plus"></i> Novo PDI
+      </button>
+    </header>
+    <p class="description-text">Visualize e gerencie todos os Planos de Desenvolvimento Individual</p>
+
+
+    <section class="metric-cards">
+      <div class="card metric-card">
+        <div class="card-content">
+          <span class="metric-title">PDIs Ativos</span>
+          <span class="metric-value" id="pdis-ativos-value">0</span>
+        </div>
+        <div class="metric-icon"><i class="far fa-calendar-alt"></i></div>
+      </div>
+      <div class="card metric-card">
+        <div class="card-content">
+          <span class="metric-title">PDIs Concluídos</span>
+          <span class="metric-value" id="pdis-concluidos-value">0</span>
+        </div>
+        <div class="metric-icon"><i class="far fa-file-alt"></i></div>
+      </div>
+      <div class="card metric-card">
+        <div class="card-content">
+          <span class="metric-title">Taxa de Conclusão</span>
+          <span class="metric-value" id="taxa-conclusao-value">0%</span>
+          <span class="metric-info" id="taxa-conclusao-info">0 de 0 PDIs concluídos</span>
+        </div>
+        <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
+      </div>
+      <div class="card metric-card">
+        <div class="card-content">
+          <span class="metric-title">Colaboradores com PDI</span>
+          <span class="metric-value" id="colaboradores-pdi-value">0</span>
+        </div>
+        <div class="metric-icon"><i class="fas fa-users"></i></div>
+      </div>
+    </section>
+
+
+    <section class="filters-section card">
+      <h2>Filtros</h2>
+      <div class="filter-controls">
+        <div class="filter-group">
+          <label for="setor-filter">Setor</label>
+          <select id="setor-filter" class="select-filter">
+            <option value="all">Todos os Setores</option>
+            <option value="rh">RH</option>
+            <option value="ti">Tecnologia da Informação</option>
+            <option value="financeiro">Financeiro</option>
+            <option value="vendas">Vendas</option>
+          </select>
+        </div>
+        <div class="filter-group search-group">
+          <label for="search-pdi">Busca</label>
+          <div class="search-input-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-pdi" placeholder="Filtrar PDI por nome, email, descrição...">
+          </div>
+        </div>
+      </div>
+      <div class="filter-buttons">
+        <button class="btn btn-filter active" data-status="ativo">Ativo</button>
+        <button class="btn btn-filter" data-status="concluido">Concluído</button>
+      </div>
+    </section>
+
+
+    <section class="pdi-list-section">
+      <div id="pdi-list">
+        <p id="no-pdi-message">Nenhum PDI encontrado.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="new-pdi-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h2>Novo Plano de Desenvolvimento</h2>
+
+      <div class="modal-tabs">
+        <button class="tab-button active" data-tab="info-basicas">Informações Básicas</button>
+        <button class="tab-button" data-tab="marcos-etapas">Marcos e Etapas</button>
+      </div>
+
+      <form id="new-pdi-form">
+        <div class="tab-panel active" id="tab-info-basicas">
+          <label for="colaborador-select">Colaborador</label>
+          <select id="colaborador-select" style="width: 100%;" required>
+          </select>
+          <small>Selecione o analista ou colaborador</small>
+
+          <label for="titulo-pdi">Título do PDI</label>
+          <input type="text" id="titulo-pdi" placeholder="Ex: Desenvolvimento de Habilidades de Liderança" required>
+
+          <label for="descricao-pdi">Descrição e Objetivos</label>
+          <textarea id="descricao-pdi" placeholder="Descreva os objetivos e metas deste PDI..." required></textarea>
+
+          <div class="date-group">
+            <div class="date-item">
+              <label for="data-inicio">Data de Início</label>
+              <input type="date" id="data-inicio" required>
+            </div>
+            <div class="date-item">
+              <label for="data-termino">Data de Término (Opcional)</label>
+              <input type="date" id="data-termino">
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancel-pdi">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="next-to-marcos">Próximo: Marcos e Etapas</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-marcos-etapas">
+          <h3>Defina os Marcos de Entrega</h3>
+          <div id="marcos-etapas-container" class="marcos-container">
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="add-marco-btn"><i class="fas fa-plus"></i> Adicionar
+            Marco</button>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary prev-tab-button" data-tab="info-basicas">Anterior</button>
+            <button type="submit" class="btn btn-primary">Salvar PDI</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div id="pdi-details-modal" class="modal">
+    <div class="modal-content detail-content">
+      <span class="close-button">&times;</span>
+
+      <div class="detail-header">
+        <div class="colab-info">
+          <div id="detail-avatar" class="detail-avatar">P</div>
+          <div>
+            <div class="detail-name" id="detail-name">Nome do Colaborador</div>
+            <div class="detail-role" id="detail-role">Cargo • Setor</div>
+          </div>
+        </div>
+        <div class="detail-status-box">
+          <span id="detail-status" class="detail-status ativo">Em Andamento</span>
+        </div>
+      </div>
+
+      <h2 id="detail-title" class="detail-title-h2">Título do PDI</h2>
+      <div class="progress-details">
+        <span class="progress-label">Progresso Geral</span>
+        <div class="pdi-progress-bar small">
+          <div id="detail-progress-fill" class="pdi-progress-fill" style="width: 0%;"></div>
+        </div>
+        <span id="detail-progress-percent" class="progress-percent">0%</span>
+      </div>
+
+      <div class="modal-tabs detail-tabs">
+        <button class="tab-button active" id="details-tab-info-basicas"
+          data-tab="info-basicas-detail">Informações</button>
+        <button class="tab-button" id="details-tab-marcos" data-tab="marcos-etapas-detail">Marcos e Etapas</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-info-basicas-detail">
+        <h3>Descrição e Objetivos</h3>
+        <p id="detail-desc-obj" class="desc-text">Descrição e objetivos vão aqui.</p>
+
+        <div class="periodo-gestor-group">
+          <div class="periodo-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span class="label">Período</span>
+            <div class="periodo-dates">
+              Início: <strong id="detail-periodo-inicio">data</strong> —
+              Término: <strong id="detail-periodo-termino">data</strong>
+            </div>
+          </div>
+          <div class="gestor-item">
+            <span class="label">Gestor Responsável</span>
+            <div class="gestor-info">
+              <span id="detail-gestor-initials" class="gestor-initials">MS</span>
+              <span id="detail-gestor-name" class="gestor-name">Marcus Adm</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="marcos-resumo-h3">Resumo dos Marcos</h3>
+        <div class="marcos-resumo">
+          <div><i class="fas fa-list-check icon-green"></i> Total de marcos: <strong id="detail-total-marcos">0</strong>
+          </div>
+          <div><i class="fas fa-check-circle icon-green"></i> Marcos concluídos: <strong
+              id="detail-marcos-concluidos">0</strong></div>
+          <div><i class="fas fa-clock icon-orange"></i> Marcos pendentes: <strong
+              id="detail-marcos-pendentes">0</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-marcos-etapas-detail">
+        <h3>Lista de Marcos</h3>
+        <div id="detail-marcos-list" class="marcos-list-detail">
+        </div>
+      </div>
+
+      <div class="modal-footer detail-footer">
+        <button class="btn btn-secondary" id="detail-close-btn">Fechar</button>
+        <button class="btn btn-primary"><i class="fas fa-edit"></i> Editar PDI</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/pagina-abas/PDI/js/pdi.js"></script>
+</body>
+
+</html>

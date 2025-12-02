@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!--css do menu-->
+  <link rel="stylesheet" href="/Horizon-frontend/menu-lateral/index.css">
+  <link rel="stylesheet" href="../css/usuarios.css">
+</head>
+
+<body>
+  <!-- Navbar Global -->
+  <nav id="navbar-container"></nav>
+  <link rel="stylesheet" href="/Horizon-frontend/navbar/index.css">
+  <script src="../../../navbar/index.js"></script>
+
+  <aside class="sidebar" id="sidebar">
+    <!-- Cabeçalho e Logo -->
+    <header class="sidebar-header">
+      <div class="logo-container">
+        <!-- Ícone simulando o logo de uma empresa/RH -->
+        <i class="bi bi-kanban" id="logo-symbol"></i>
+        <span class="logo-text">Horizon</span>
+      </div>
+    </header>
+
+    <!-- Barra de Pesquisa -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar no sistema...">
+    </div>
+
+    <!-- Menu de Navegação Principal (Itens de RH) -->
+    <nav class="main-menu">
+      <ul>
+        <!-- Comunicados -->
+        <li class="active"><a href="/Horizon-frontend/pagina-abas/comunicados/index.html"><i
+              class="fas fa-bullhorn"></i> <span>Comunicados</span></a></li>
+
+        <!-- Todos os Feedbacks -->
+        <li><a href="/Horizon-frontend/pagina-abas/feedbacks/src/feedback.html"><i class="fas fa-comments"></i>
+            <span>Todos os Feedbacks</span></a></li>
+
+        <!-- Relatórios -->
+        <li><a href="/Horizon-frontend/pagina-abas/relatorios/src/relatorios.html"><i class="fas fa-file-alt"></i>
+            <span>Relatórios</span></a></li>
+
+        <!-- Usuários -->
+        <li><a href="/Horizon-frontend/pagina-abas/usuarios/src/usuarios.html"><i class="fas fa-user-friends"></i>
+            <span>Usuários</span></a></li>
+
+        <!-- PDI -->
+        <li><a href="/Horizon-frontend/pagina-abas/PDI/src/pdi.html"><i class="fas fa-bullseye"></i>
+            <span>PDI</span></a></li>
+
+        <!-- Meu Feedback -->
+        <li><a href="/Horizon-frontend/pagina-abas/meu-feedback/src/meufeedback.html"><i
+              class="fas fa-comment-dots"></i> <span>Meu Feedback</span></a></li>
+
+        <li><a href="/Horizon-frontend/pagina-abas/editar-perfil/src/editar.html"><i class="fas fa-user-cog"></i>
+            <span>Editar perfil</span></a></li>
+      </ul>
+    </nav>
+
+
+    <div class="separator"></div>
+
+
+    <!-- Configurações e Rodapé -->
+    <footer class="sidebar-footer">
+      <!-- Configurações -->
+      <div class="config-item">
+        <a href="#"><i class="fas fa-cogs"></i> <span class="config-text">Configurações</span></a>
+      </div>
+
+      <!-- Switch de Tema -->
+      <div class="theme-switch-container">
+        <i class="fas fa-moon"></i>
+        <span class="theme-text">Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="dark-mode-toggle" checked> <span class="slider round"></span>
+        </label>
+      </div>
+    </footer>
+  </aside>
+
+  <main class="content">
+
+    <header class="header">
+      <div>
+        <h1>Gerenciamento de Usuários</h1>
+        <p class="subtitle">Visualize métricas completas e gerencie cada perfil com detalhes avançados.</p>
+      </div>
+      <button class="btn-add" id="btn-novo-usuario">
+        <i class="bi bi-person-plus-fill"></i> Novo Usuário
+      </button>
+    </header>
+
+    <section class="cards-container">
+      <div class="card">
+        <div class="card-info">
+          <h3>Usuários Ativos</h3>
+          <p id="ativosTotal">0</p>
+          <span class="small">Usuários atualmente logados</span>
+        </div>
+        <i class="bi bi-person-check-fill icon icon-active-user" aria-hidden="true"></i>
+      </div>
+
+      <div class="card">
+        <div class="card-info">
+          <h3>Usuários Inativos</h3>
+          <p id="inativosTotal">0</p>
+          <span class="small">Contas desativadas ou sem acesso</span>
+        </div>
+        <i class="bi bi-person-x-fill icon icon-inactive-user" aria-hidden="true"></i>
+      </div>
+
+      <div class="card">
+        <div class="card-info">
+          <h3>Total Registrados</h3>
+          <p id="totalReg">0</p>
+          <span class="small">Todos os usuários cadastrados</span>
+        </div>
+        <i class="bi bi-people-fill icon icon-total-user" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <section class="search-form-container">
+      <form class="search-form">
+        <input type="search" id="buscar-usuario" placeholder="Buscar usuário por nome ou cargo..." />
+        <button type="submit" class="btn-search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+      </form>
+    </section>
+
+    <h2 class="list-title">Lista de Usuários</h2>
+    <section id="listaUsuarios" class="lista">
+    </section>
+
+    <div id="empty-state" class="empty-state hidden">
+      <i class="bi bi-person-dash"></i>
+      <p>Nenhum usuário encontrado</p>
+      <span class="small">Tente ajustar a busca ou adicionar novos usuários.</span>
+    </div>
+
+  </main>
+
+  <div id="modal-cadastro" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" id="close-modal">&times;</span>
+      <h2>Cadastro de Novo Usuário</h2>
+      <form id="form-cadastro">
+
+        <div class="form-group photo-upload-container">
+          <label for="foto-perfil" class="photo-label">
+            <img id="preview-foto" src="https://via.placeholder.com/100?text=Foto" alt="Prévia da Foto"
+              class="profile-photo-preview">
+            <span class="upload-icon"><i class="bi bi-camera"></i> Adicionar Foto</span>
+          </label>
+          <input type="file" id="foto-perfil" accept="image/*" class="hidden-input">
+        </div>
+
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+          <input type="text" id="nome" required>
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="cargo">Cargo</label>
+          <select id="cargo" required>
+            <option value="">Selecione um cargo</option>
+            <option value="Desenvolvedor">Desenvolvedor</option>
+            <option value="Designer">Designer</option>
+            <option value="Gerente">Gerente</option>
+            <option value="Vendas">Vendas</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="habilidades">Habilidades (separadas por vírgula)</label>
+          <input type="text" id="habilidades" placeholder="Ex: HTML, CSS, JavaScript">
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" required>
+            <option value="Ativo">Ativo</option>
+            <option value="Inativo">Inativo</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Cadastrar Usuário</button>
+      </form>
+    </div>
+  </div>
+
+  <template id="user-list-item-template">
+    <div class="user-item">
+      <div class="user-main-info">
+        <img class="user-photo" src="https://via.placeholder.com/50" alt="Foto do Usuário">
+        <div>
+          <span class="user-name">Nome do Usuário</span>
+          <span class="user-email small">email@exemplo.com</span>
+        </div>
+      </div>
+      <span class="user-cargo">Cargo</span>
+      <div class="user-skills">
+      </div>
+      <span class="user-status-badge badge">Status</span>
+      <div class="user-actions">
+        <button class="btn-action edit"><i class="bi bi-pencil"></i></button>
+        <button class="btn-action delete"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>
+  </template>
+
+  <script src="/pagina-abas/usuarios/js/usuarios.js"></script>
+
+
+</body>
+
+</html>

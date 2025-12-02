@@ -1,0 +1,668 @@
+/* Formulário de Login Corporativo - Completo e Autônomo */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+
+  background: linear-gradient(135deg, #f5f7fa 0%, #c9b3ff 100%);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* Container Principal */
+.container-login {
+  width: 100%;
+  max-width: 600px;
+  scale: 0.8;
+}
+
+/* Card de Login */
+.card-login {
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 10px;
+  padding: 40px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.1),
+    0 20px 48px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.card-login::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #6e25eb, #a53bf6, #6e25eb);
+  border-radius: 20px 20px 0 0;
+}
+
+.card-login:hover {
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.15),
+    0 25px 60px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Cabeçalho */
+.cabecalho-login {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.cabecalho-login .logo {
+  display: flex;
+  /* Adicionado para alinhar ícone e texto do logo */
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.logo i {
+  /* Estilo para o ícone do logo (bi-kanban) */
+  display: inline-block;
+
+  width: 45px;
+  /* Reduzido o tamanho para parecer mais um logo */
+  height: 45px;
+  background: linear-gradient(135deg, #6025eb, #b23bf6);
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  margin-right: 10px;
+}
+
+.logo span {
+  color: #1e293b;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+.cabecalho-login h2 {
+  color: #1e293b;
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  letter-spacing: -0.025em;
+}
+
+.cabecalho-login p {
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Estilos de Grupo de Formulário e Entrada */
+.grupo-formulario {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.campo-entrada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.icone-entrada {
+  /* Novo estilo para ícones de E-mail/Senha */
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 20px;
+  transition: color 0.3s ease;
+  z-index: 2;
+}
+
+.campo-entrada input {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  /* Ajuste o padding-left para acomodar o ícone */
+  padding: 16px 16px 16px 45px;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  width: 100%;
+  outline: none;
+}
+
+.campo-entrada input:focus {
+  background: #ffffff;
+  border-color: #6e25eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.campo-entrada input:focus+label,
+.campo-entrada input:valid+label {
+  transform: translateY(-36px) translateX(4px) scale(0.85);
+  color: #6025eb;
+  font-weight: 600;
+  background: #ffffff;
+  padding: 0 8px;
+}
+
+.campo-entrada input:focus~.icone-entrada {
+  color: #6a25eb;
+}
+
+
+.campo-entrada label {
+  position: absolute;
+  /* Ajuste a posição da label para o padding-left original */
+  left: 45px;
+  top: 16px;
+  color: #64748b;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  transform-origin: left top;
+  z-index: 1;
+}
+
+.borda-entrada {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6025eb, #953bf6);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.campo-entrada input:focus~.borda-entrada {
+  width: 100%;
+}
+
+/* Alternador de Senha */
+.campo-senha input {
+  padding-right: 50px;
+}
+
+.alternador-senha {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #64748b;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  z-index: 3;
+}
+
+.alternador-senha:hover {
+  color: #6e25eb;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.icone-alternar {
+  /* Mantido o SVG para o ícone de alternar visibilidade (olho) */
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='1.5'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M15 12a3 3 0 11-6 0 3 3 0 016 0z'/%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'/%3e%3c/svg%3e");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: background-image 0.3s ease;
+}
+
+.alternador-senha:hover .icone-alternar {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%232563eb' stroke-width='1.5'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M15 12a3 3 0 11-6 0 3 3 0 016 0z'/%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'/%3e%3c/svg%3e");
+}
+
+.icone-alternar.show-password {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='1.5'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 11-4.243-4.243m4.242 4.242L9.88 9.88'/%3e%3c/svg%3e");
+}
+
+/* Opções do Formulário */
+.opcoes-formulario {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.registrar {
+  margin-left: 3rem;
+}
+
+.registrar u {
+  color: #6a25eb;
+  font-weight: 600;
+}
+
+.lembrar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.lembrar-wrapper input[type="checkbox"] {
+  display: none;
+}
+
+.custom-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #cbd5e1;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.lembrar-wrapper input[type="checkbox"]:checked+.label-checkbox .custom-checkbox {
+  background: #6a25eb;
+  border-color: #ac25eb;
+  transform: scale(1.05);
+}
+
+.lembrar-wrapper input[type="checkbox"]:checked+.label-checkbox .custom-checkbox::after {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.label-checkbox {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s ease;
+}
+
+.lembrar-wrapper:hover .label-checkbox {
+  color: #6025eb;
+}
+
+.esqueci-senha {
+  color: #6425eb;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.esqueci-senha::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #7725eb;
+  transition: width 0.3s ease;
+}
+
+.esqueci-senha:hover::after {
+  width: 100%;
+}
+
+.esqueci-senha:hover {
+  color: #6e1dd8;
+}
+
+/* Botão de Login */
+.botao-login {
+  width: 100%;
+  background: linear-gradient(135deg, #6a25eb 0%, #9f3bf6 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 16px 24px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.botao-login:hover {
+  background: linear-gradient(135deg, #8d1dd8 0%, #a925eb 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.botao-login:active {
+  transform: translateY(0);
+}
+
+/* Estado de Carregamento */
+.botao-login.loading {
+  pointer-events: none;
+  background: #94a3b8;
+}
+
+.texto-botao {
+  transition: opacity 0.3s ease;
+}
+
+.carregador-botao {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: spin 1s linear infinite;
+  transition: opacity 0.3s ease;
+}
+
+.botao-login.loading .texto-botao {
+  opacity: 0;
+}
+
+.botao-login.loading .carregador-botao {
+  opacity: 1;
+}
+
+/* Divisor */
+.divisor {
+  text-align: center;
+  margin: 24px 0;
+  position: relative;
+}
+
+.divisor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e2e8f0;
+  transform: translateY(-50%);
+}
+
+.divisor span {
+  background: #ffffff;
+  color: #64748b;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Opções de Login Social */
+.opcoes-social {
+  display: flex;
+  /* Alterado para alinhar botões horizontalmente e com espaçamento */
+  flex-direction: row;
+  gap: 12px;
+  margin-bottom: 24px;
+  justify-content: space-between;
+}
+
+.botao-social {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  /* Apenas padding para botões de ícone */
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Para ocupar 1/4 do espaço */
+  flex-grow: 1;
+}
+
+.botao-social:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.icone-social {
+  font-size: 20px;
+
+  /* Tamanho do ícone do Bootstrap */
+  /* Cores personalizadas para os ícones */
+  /* Google */
+  .google-btn i {
+    color: #db4437;
+  }
+
+  /* GitHub */
+  .github-btn i {
+    color: #333;
+  }
+
+  /* LinkedIn */
+  .linkedin-btn i {
+    color: #0077b5;
+  }
+
+  /* Twitter (X) */
+  .twitter-btn i {
+    color: #1da1f2;
+  }
+}
+
+/* Estilos de Cores Específicas para os Botões Sociais */
+.google-btn:hover {
+  border-color: #db4437;
+}
+
+.github-btn:hover {
+  border-color: #333;
+}
+
+.linkedin-btn:hover {
+  border-color: #0077b5;
+}
+
+.twitter-btn:hover {
+  border-color: #1da1f2;
+}
+
+/* Links do Rodapé */
+.links-rodape {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.link-rodape {
+  color: #64748b;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.link-rodape:hover {
+  color: #2563eb;
+}
+
+.separador {
+  color: #cbd5e1;
+  margin: 0 8px;
+  font-size: 12px;
+}
+
+/* Estados de Erro */
+.mensagem-erro {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  margin-left: 4px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  background: rgba(220, 38, 38, 0.05);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border-left: 3px solid #dc2626;
+}
+
+.mensagem-erro.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.grupo-formulario.error .campo-entrada input {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.05);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* Mensagem de Sucesso */
+.mensagem-sucesso {
+  display: none;
+  text-align: center;
+  padding: 36px 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.mensagem-sucesso.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.icone-sucesso {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #059669, #10b981);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: white;
+  margin: 0 auto 20px;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+.mensagem-sucesso h3 {
+  color: #1e293b;
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.mensagem-sucesso p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Animações */
+@keyframes spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Responsivo para Dispositivos Móveis */
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+
+  .card-login {
+    padding: 28px;
+  }
+
+  .cabecalho-login h2 {
+    font-size: 1.625rem;
+  }
+
+  .cabecalho-login .logo {
+    margin-bottom: 16px;
+  }
+
+  .logo i {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .opcoes-formulario {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .opcoes-social {
+    /* Permite que os botões se quebrem em telas menores */
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .botao-social {
+    /* Em telas pequenas, ocupa metade da largura */
+    flex-basis: calc(50% - 4px);
+    padding: 12px;
+  }
+
+  .links-rodape {
+    font-size: 11px;
+  }
+}

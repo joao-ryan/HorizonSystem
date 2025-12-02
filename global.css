@@ -1,0 +1,68 @@
+/* Global CSS for Horizon System - Synchronization */
+/* This file ensures all pages have consistent spacing for navbar and sidebar */
+
+:root {
+  --navbar-height: 70px;
+  --sidebar-width-collapsed: 75px;
+  --sidebar-width-expanded: 280px;
+  --primary-color: #6c5ce7;
+}
+
+/* Ensure all pages have proper spacing */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Main content wrapper for all pages */
+.page-content,
+.comunicados-container,
+.feedback-container,
+.relatorios-container,
+.usuarios-container,
+.pdi-container,
+.perfil-container,
+.container,
+.content,
+main {
+  margin-left: var(--sidebar-width-collapsed) !important;
+  margin-top: var(--navbar-height) !important;
+  padding: 2rem !important;
+  min-height: calc(100vh - var(--navbar-height)) !important;
+  transition: margin-left 0.3s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+
+  .page-content,
+  .comunicados-container,
+  .feedback-container,
+  .relatorios-container,
+  .usuarios-container,
+  .pdi-container,
+  .perfil-container,
+  .container,
+  .content,
+  main {
+    margin-left: var(--sidebar-width-collapsed) !important;
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .page-content,
+  .comunicados-container,
+  .feedback-container,
+  .relatorios-container,
+  .usuarios-container,
+  .pdi-container,
+  .perfil-container,
+  .container,
+  .content,
+  main {
+    padding: 0.5rem !important;
+  }
+}

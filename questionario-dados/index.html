@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assistente de Cadastro RH — Corporativo</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify@4.21.0/dist/tagify.css">
+
+  <link rel="stylesheet" href="/Horizon-frontend/questionario-dados/style/perfil.css">
+</head>
+
+<body>
+  <div class="container-principal">
+    <div class="card-cadastro" role="main">
+
+      <div class="cabecalho">
+        <div class="logo-mini"><i class="bi bi-kanban"></i></div>
+        <div>
+          <div class="titulo-principal">Assistente de Cadastro — Horizon</div>
+          <div class="subtitulo-principal">Preencha em etapas rápidas — seus dados ficam locais até o envio.</div>
+        </div>
+      </div>
+
+      <div class="envolve-progresso">
+        <div class="barra-progresso" aria-hidden="true">
+          <div id="barraProgresso" class="progresso-ativo"></div>
+        </div>
+        <div class="texto-progresso" id="textoProgresso">Etapa 1 de 6</div>
+      </div>
+
+      <div class="area-swiper">
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+
+            <!-- ETAPA 1 -->
+            <div class="swiper-slide etapa" data-etapa="1">
+              <div class="indicador-passo"><strong>1.</strong> Informações Pessoais</div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="nome">Nome completo</label>
+                  <input id="nome" type="text" placeholder="Seu nome completo" required>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="nascimento">Data de nascimento</label>
+                  <input id="nascimento" type="date" required>
+                </div>
+              </div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="genero">Gênero</label>
+                  <select id="genero" required>
+                    <option value="">Selecione</option>
+                    <option>Masculino</option>
+                    <option>Feminino</option>
+                    <option>Prefiro não informar</option>
+                    <option>Outro</option>
+                  </select>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="nacionalidade">Nacionalidade</label>
+                  <input id="nacionalidade" type="text" placeholder="Ex: Brasileiro">
+                </div>
+              </div>
+
+              <div class="botoes-etapa">
+                <div></div>
+                <div>
+                  <button class="botao-primario btn-proxima">Próxima</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETAPA 2 -->
+            <div class="swiper-slide etapa" data-etapa="2">
+              <div class="indicador-passo"><strong>2.</strong> Endereço</div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="endereco">Endereço completo</label>
+                  <input id="endereco" type="text" placeholder="Rua, número, complemento" required>
+                </div>
+              </div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="cidade">Cidade</label>
+                  <input id="cidade" type="text" placeholder="Cidade" required>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="estado">Estado (sigla)</label>
+                  <select id="estado" required>
+                    <option value="">Selecione</option>
+                    <option>AC</option>
+                    <option>AL</option>
+                    <option>AP</option>
+                    <option>AM</option>
+                    <option>BA</option>
+                    <option>CE</option>
+                    <option>DF</option>
+                    <option>ES</option>
+                    <option>GO</option>
+                    <option>MA</option>
+                    <option>MT</option>
+                    <option>MS</option>
+                    <option>MG</option>
+                    <option>PA</option>
+                    <option>PB</option>
+                    <option>PR</option>
+                    <option>PE</option>
+                    <option>PI</option>
+                    <option>RJ</option>
+                    <option>RN</option>
+                    <option>RS</option>
+                    <option>RO</option>
+                    <option>RR</option>
+                    <option>SC</option>
+                    <option>SP</option>
+                    <option>SE</option>
+                    <option>TO</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="bairro">Bairro</label>
+                  <input id="bairro" type="text" placeholder="Bairro" required>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="cep">CEP</label>
+                  <input id="cep" type="text" placeholder="12345-678" pattern="\d{5}-?\d{3}">
+                </div>
+              </div>
+
+              <div class="botoes-etapa">
+                <button class="botao-secundario btn-voltar">Voltar</button>
+                <button class="botao-primario btn-proxima">Próxima</button>
+              </div>
+            </div>
+
+            <!-- ETAPA 3 -->
+            <div class="swiper-slide etapa" data-etapa="3">
+              <div class="indicador-passo"><strong>3.</strong> Formação e Educação</div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="escolaridade">Nível de escolaridade</label>
+                  <select id="escolaridade" required>
+                    <option value="">Selecione</option>
+                    <option>Ensino médio completo</option>
+                    <option>Ensino técnico</option>
+                    <option>Ensino superior em andamento</option>
+                    <option>Ensino superior completo</option>
+                    <option>Pós-graduação / MBA</option>
+                    <option>Mestrado / Doutorado</option>
+                  </select>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo">Possui faculdade?</label>
+                  <select id="possuiFaculdade">
+                    <option value="">Selecione</option>
+                    <option>Sim</option>
+                    <option>Não</option>
+                    <option>Em andamento</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="areasFormacao">
+                    Qual área de formação? <small>(aperte Enter para adicionar)</small>
+                  </label>
+                  <input id="areasFormacao" placeholder="Ex: Recursos Humanos">
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="instituicao">Nome da instituição</label>
+                  <input id="instituicao" type="text" placeholder="Instituição (opcional)">
+                </div>
+              </div>
+
+              <div class="botoes-etapa">
+                <button class="botao-secundario btn-voltar">Voltar</button>
+                <button class="botao-primario btn-proxima">Próxima</button>
+              </div>
+            </div>
+
+            <!-- ETAPA 4 -->
+            <div class="swiper-slide etapa" data-etapa="4">
+              <div class="indicador-passo"><strong>4.</strong> Perfil Profissional</div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="cargo">Cargo atual no RH</label>
+                  <select id="cargo" required>
+                    <option value="">Selecione</option>
+                    <option>Assistente de RH</option>
+                    <option>Analista de RH</option>
+                    <option>Coordenador(a)</option>
+                    <option>Gerente</option>
+                    <option>Outro</option>
+                  </select>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="tempoExp">Tempo de experiência</label>
+                  <select id="tempoExp" required>
+                    <option value="">Selecione</option>
+                    <option>Menos de 1 ano</option>
+                    <option>1–3 anos</option>
+                    <option>3–5 anos</option>
+                    <option>Mais de 5 anos</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="areasAtuacao">
+                    Áreas de atuação <small>(adicione várias)</small>
+                  </label>
+                  <input id="areasAtuacao" placeholder="Ex: Recrutamento e Seleção">
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="tipoEmpresa">Tipos de empresa (múltipla)</label>
+                  <select id="tipoEmpresa" multiple size="4" style="height:auto; padding:10px;">
+                    <option>Pequena (até 50 funcionários)</option>
+                    <option>Média (50–500)</option>
+                    <option>Grande (500+)</option>
+                    <option>Multinacional</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="botoes-etapa">
+                <button class="botao-secundario btn-voltar">Voltar</button>
+                <button class="botao-primario btn-proxima">Próxima</button>
+              </div>
+            </div>
+
+            <!-- ETAPA 5 -->
+            <div class="swiper-slide etapa" data-etapa="5">
+              <div class="indicador-passo"><strong>5.</strong> Estilo Pessoal e Comportamental</div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="definicao">Como se define profissionalmente?</label>
+                  <select id="definicao">
+                    <option>Comunicativo e sociável</option>
+                    <option>Analítico e detalhista</option>
+                    <option>Planejador e estratégico</option>
+                    <option>Prático e direto ao ponto</option>
+                  </select>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="modalidade">Prefere trabalhar</label>
+                  <select id="modalidade">
+                    <option>Presencialmente</option>
+                    <option>Híbrido</option>
+                    <option>Remoto</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="valoriza">O que mais valoriza</label>
+                  <select id="valoriza">
+                    <option>Reconhecimento</option>
+                    <option>Clima organizacional</option>
+                    <option>Crescimento profissional</option>
+                    <option>Equilíbrio vida pessoal/trabalho</option>
+                    <option>Salário e benefícios</option>
+                  </select>
+                </div>
+                <div class="coluna">
+                  <label class="rotulo" for="objetivos">Objetivos de carreira (adicione)</label>
+                  <input id="objetivos" placeholder="Ex: Liderar uma equipe">
+                </div>
+              </div>
+
+              <div class="botoes-etapa">
+                <button class="botao-secundario btn-voltar">Voltar</button>
+                <button class="botao-primario btn-proxima">Próxima</button>
+              </div>
+            </div>
+
+            <!-- ETAPA 6 -->
+            <div class="swiper-slide etapa" data-etapa="6">
+              <div class="indicador-passo"><strong>6.</strong> Contato & Anexos</div>
+
+              <div class="linha">
+                <div class="coluna">
+                  <label class="rotulo" for="email">E-mail corporativo</label>
+                  <input id="email" type="email" placeholder="seu@empresa.com" required>
+                </div>
+                <div class="coluna campo-entrada campo-senha">
+                  <label class="rotulo" for="senha">Crie uma senha</label>
+                  <input id="senha" type="password" placeholder="Senha segura" required>
+                </div>
+              </div>
+
+              <div style="margin-top:8px;">
+                <div class="linha">
+                  <div class="coluna">
+                    <label class="rotulo">Anexar currículo (PDF / DOCX)</label>
+                    <input id="cv" type="file" accept=".pdf,.doc,.docx">
+                    <div id="cvNome" style="margin-top:8px;color:#475569;font-size:13px;"></div>
+                  </div>
+
+                  <div class="coluna">
+                    <label class="rotulo">Foto de perfil (opcional)</label>
+                    <input id="foto" type="file" accept="image/*">
+                    <div id="previewFoto" style="margin-top:8px;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <div class="pw-meter" style="height:8px;background:#eef2ff;border-radius:6px;overflow:hidden;">
+                  <i id="barraSenha"
+                    style="display:block;height:100%;width:0%;background:linear-gradient(90deg,#6e25eb,#a53bf6);transition:width .18s"></i>
+                </div>
+
+                <div id="textoSenha" style="text-align:right;font-size:13px;color:#64748b;margin-top:8px;">
+                  Força: —
+                </div>
+              </div>
+
+              <div class="botoes-etapa" style="margin-top:14px;">
+                <button class="botao-secundario btn-voltar">Voltar</button>
+                <button class="botao-primario" id="botaoEnviar">Enviar Cadastro</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div id="resumo" style="display:none;margin-top:16px;">
+        <div class="resumo-final">
+          <h3 style="margin-bottom:8px;color:#0f1724">Cadastro pronto</h3>
+          <p style="color:#475569;margin-bottom:12px">Resumo dos dados (somente visual). Clique em "Novo" para
+            reiniciar.</p>
+
+          <pre id="resumoJSON"
+            style="text-align:left;max-height:260px;overflow:auto;background:#fff;padding:12px;border-radius:8px;border:1px solid #eef2ff"></pre>
+
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+            <button id="botaoNovo" class="botao-secundario">Novo Cadastro</button>
+            <button id="botaoSalvar" class="botao-primario">Salvar (simular envio)</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify@4.21.0/dist/tagify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+
+  <script src="/Horizon-frontend/questionario-dados/js/perfil.js"></script>
+  <script src="/Horizon-frontend/questionario-dados/js/function.js"></script>
+  <script src="/Horizon-frontend/questionario-dados/js/checkProfileAndRedirect.js"></script>
+</body>
+
+</html>

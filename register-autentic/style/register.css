@@ -1,0 +1,631 @@
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: "Montserrat", sans-serif;
+        }
+
+        body {
+          background: linear-gradient(135deg, #f5f7fa 0%, #c9b3ff 100%);
+          display: flex;
+          align-items: center;
+          height: 100vh;
+          justify-content: center;
+          padding: 20px;
+          line-height: 1.6;
+        }
+
+        /* Container Principal */
+        .container-login {
+          scale: 0.7;
+          width: 100%;
+          max-width: 700px;
+        }
+
+        /* Card de Login/Registro */
+        .card-login {
+          background: #ffffff;
+          border: 1px solid #e1e5e9;
+          border-radius: 0px;
+          padding: 40px;
+          box-shadow:
+            0 10px 25px rgba(0, 0, 0, 0.1),
+            0 20px 48px rgba(0, 0, 0, 0.1);
+          position: relative;
+          transition: all 0.3s ease;
+        }
+
+        .card-login::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 3px;
+          width: 100%;
+
+          background: linear-gradient(90deg, #6e25eb, #a53bf6, #6e25eb);
+          border-radius: 20px 20px 0 0;
+        }
+
+        .card-login:hover {
+          box-shadow:
+            0 15px 35px rgba(0, 0, 0, 0.15),
+            0 25px 60px rgba(0, 0, 0, 0.1);
+          transform: translateY(-2px);
+        }
+
+        /* Cabeçalho */
+        .cabecalho-login {
+          text-align: center;
+          margin-bottom: 36px;
+        }
+
+        .cabecalho-login .logo {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 20px;
+        }
+
+        .logo i {
+          display: inline-block;
+          width: 45px;
+          height: 45px;
+          background: linear-gradient(135deg, #6025eb, #b23bf6);
+          border-radius: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+          color: white;
+          box-shadow: 0 4px 12px rgba(96, 37, 235, 0.3);
+          margin-right: 10px;
+        }
+
+        .logo span {
+          color: #1e293b;
+          font-size: 1.8rem;
+          font-weight: 900;
+          letter-spacing: -0.025em;
+        }
+
+        .cabecalho-login h2 {
+          color: #1e293b;
+          font-size: 2rem;
+          font-weight: 900;
+          margin-bottom: 8px;
+          letter-spacing: -0.025em;
+        }
+
+        .cabecalho-login p {
+          color: #64748b;
+          font-size: 15px;
+          font-weight: 400;
+        }
+
+        /* Estilos de Grupo de Formulário e Entrada */
+        .grupo-formulario {
+          margin-bottom: 24px;
+          position: relative;
+        }
+
+        .campo-entrada {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .icone-entrada {
+          position: absolute;
+          left: 16px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #64748b;
+          font-size: 20px;
+          transition: color 0.3s ease;
+          z-index: 2;
+        }
+
+        /* Estilos Padrão para Inputs */
+        .campo-entrada input {
+          background: #f8fafc;
+          border: 2px solid #e2e8f0;
+          border-radius: 8px;
+          /* Ajuste o padding-left para acomodar o ícone */
+          padding: 16px 16px 16px 45px;
+          color: #1e293b;
+          font-size: 16px;
+          font-weight: 400;
+          transition: all 0.3s ease;
+          width: 100%;
+          outline: none;
+          height: 54px;
+        }
+
+        .campo-entrada input:focus {
+          background: #ffffff;
+          border-color: #6e25eb;
+          box-shadow: 0 0 0 3px rgba(110, 37, 235, 0.15);
+        }
+
+        /* Efeito Flutuante da Label (Campos padrão) */
+        .campo-entrada input:focus+label,
+        .campo-entrada input:valid+label {
+          transform: translateY(-36px) translateX(4px) scale(0.85);
+          color: #6025eb;
+          font-weight: 600;
+          background: #ffffff;
+          padding: 0 8px;
+        }
+
+        .campo-entrada input:focus~.icone-entrada {
+          color: #6a25eb;
+        }
+
+
+        .campo-entrada label {
+          position: absolute;
+          left: 45px;
+          top: 16px;
+          color: #64748b;
+          font-size: 16px;
+          font-weight: 500;
+          transition: all 0.3s ease;
+          pointer-events: none;
+          transform-origin: left top;
+          z-index: 1;
+        }
+
+        .borda-entrada {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          width: 0;
+          height: 2px;
+          background: linear-gradient(90deg, #6025eb, #953bf6);
+          transition: all 0.3s ease;
+          transform: translateX(-50%);
+          border-radius: 2px;
+        }
+
+        .campo-entrada input:focus~.borda-entrada {
+          width: 100%;
+        }
+
+        /* Campo Senha e Alternador mantidos */
+        .campo-senha input {
+          padding-right: 50px;
+        }
+
+        .alternador-senha {
+          position: absolute;
+          right: 16px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 8px;
+          color: #64748b;
+          transition: all 0.3s ease;
+          border-radius: 6px;
+          z-index: 3;
+        }
+
+        .alternador-senha:hover {
+          color: #6e25eb;
+          background: rgba(110, 37, 235, 0.1);
+        }
+
+        .icone-alternar {
+          display: block;
+          width: 18px;
+          height: 18px;
+          background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='1.5'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M15 12a3 3 0 11-6 0 3 3 0 016 0z'/%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'/%3e%3c/svg%3e");
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          transition: background-image 0.3s ease;
+        }
+
+        .alternador-senha:hover .icone-alternar {
+          background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236a25eb' stroke-width='1.5'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M15 12a3 3 0 11-6 0 3 3 0 016 0z'/%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'/%3e%3c/svg%3e");
+        }
+
+        .icone-alternar.show-password {
+          background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='1.5'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 11-4.243-4.243m4.242 4.242L9.88 9.88'/%3e%3c/svg%3e");
+        }
+
+        /* ---------------------------------------------------------------- */
+        /* --- Ajustes Específicos para intl-tel-input (Telefone Global) --- */
+        /* ---------------------------------------------------------------- */
+
+        .input-telefone-global {
+          display: block;
+        }
+
+        .input-telefone-global .iti {
+          width: 100%;
+        }
+
+        /* Estiliza o campo de input dentro do ITI (IMPORTANTE: para resolver o problema de sobreposição) */
+        .input-telefone-global .iti input {
+          /* Sobrescreve o padding-left para criar espaço para o ícone, a bandeira e o código */
+          padding-left: 100px !important;
+          height: 54px;
+          /* Garante que o campo de telefone tenha o mesmo estilo de borda do campo-entrada */
+          border: 2px solid #e2e8f0;
+          border-radius: 8px;
+          background: #f8fafc;
+          z-index: 2;
+        }
+
+        /* Foco do input ITI */
+        .input-telefone-global .iti input:focus {
+          border-color: #6e25eb;
+          box-shadow: 0 0 0 3px rgba(110, 37, 235, 0.15);
+        }
+
+        /* O seletor de bandeira e código de discagem tem a classe .iti__flag-container */
+        .input-telefone-global .iti__flag-container {
+          left: 45px;
+          /* Move o seletor para depois do ícone (16px) + espaço. */
+          top: 0;
+          height: 54px;
+          /* Altura consistente */
+          z-index: 3;
+          padding: 0;
+          cursor: pointer;
+        }
+
+        /* Ícone de Telefone Fixo (posicionado à esquerda do seletor de país) */
+        .icone-entrada.icone-telefone-fixo {
+          left: 16px;
+          z-index: 4;
+          /* Garante que ele fique acima do seletor de país */
+        }
+
+        /* Estilo do código de discagem selecionado */
+        .input-telefone-global .iti__selected-dial-code {
+          margin-left: 5px;
+          line-height: 50px;
+          /* Alinha verticalmente */
+          font-size: 16px;
+          color: #1e293b;
+        }
+
+        .input-telefone-global .iti__selected-flag {
+          line-height: 50px;
+          /* Alinha verticalmente a bandeira */
+        }
+
+        /* Efeito Flutuante da Label (Campo Telefone) */
+        .input-telefone-global .campo-entrada label {
+          /* Posição padrão da label de telefone (deve ser onde o texto do input começa) */
+          left: 100px;
+          top: 16px;
+        }
+
+        .input-telefone-global .campo-entrada input:focus+.label-telefone,
+        .input-telefone-global .campo-entrada input:valid+.label-telefone,
+        /* Esta regra é crucial para campos com valor, mas sem foco */
+        .input-telefone-global .campo-entrada input:not(:placeholder-shown)+.label-telefone {
+          transform: translateY(-36px) translateX(4px) scale(0.85);
+          color: #6025eb;
+          font-weight: 600;
+          background: #ffffff;
+          padding: 0 8px;
+          left: 95px;
+          /* Move a label flutuante um pouco mais para a esquerda do input */
+        }
+
+        /* ---------------------------------------------------------------- */
+        /* --- FIM dos Ajustes intl-tel-input --- */
+        /* ---------------------------------------------------------------- */
+
+        /* Opções do Formulário (Termos de Serviço) */
+        .opcoes-formulario {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          margin-bottom: 28px;
+          flex-wrap: wrap;
+          gap: 16px;
+        }
+
+        .lembrar-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          cursor: pointer;
+        }
+
+        .lembrar-wrapper input[type="checkbox"] {
+          display: none;
+        }
+
+        .custom-checkbox {
+          width: 18px;
+          height: 18px;
+          border: 2px solid #cbd5e1;
+          border-radius: 4px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.3s ease;
+          flex-shrink: 0;
+          background: #ffffff;
+        }
+
+        .lembrar-wrapper input[type="checkbox"]:checked+.label-checkbox .custom-checkbox {
+          background: #6a25eb;
+          border-color: #6a25eb;
+          transform: scale(1.05);
+        }
+
+        .lembrar-wrapper input[type="checkbox"]:checked+.label-checkbox .custom-checkbox::after {
+          content: '✓';
+          color: white;
+          font-size: 12px;
+          font-weight: bold;
+        }
+
+        .label-checkbox {
+          color: #475569;
+          font-size: 14px;
+          font-weight: 500;
+          cursor: pointer;
+          user-select: none;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          transition: color 0.3s ease;
+        }
+
+        .link-termos {
+          color: #6025eb;
+          text-decoration: none;
+          font-weight: 600;
+          transition: text-decoration 0.3s;
+        }
+
+        .link-termos:hover {
+          text-decoration: underline;
+        }
+
+        /* Botão de Registro */
+        .botao-login {
+          width: 100%;
+          background: linear-gradient(135deg, #6a25eb 0%, #9f3bf6 100%);
+          border: none;
+          border-radius: 8px;
+          padding: 16px 24px;
+          color: white;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          position: relative;
+          margin-bottom: 24px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          box-shadow: 0 4px 12px rgba(110, 37, 235, 0.3);
+        }
+
+        .botao-login:hover {
+          background: linear-gradient(135deg, #8d1dd8 0%, #a925eb 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(110, 37, 235, 0.4);
+        }
+
+        /* Estado de Carregamento */
+        .botao-login.loading {
+          pointer-events: none;
+          background: #94a3b8;
+        }
+
+        .texto-botao {
+          transition: opacity 0.3s ease;
+        }
+
+        .carregador-botao {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 18px;
+          height: 18px;
+          border: 2px solid transparent;
+          border-top: 2px solid white;
+          border-radius: 50%;
+          opacity: 0;
+          animation: spin 1s linear infinite;
+          transition: opacity 0.3s ease;
+        }
+
+        .botao-login.loading .texto-botao {
+          opacity: 0;
+        }
+
+        .botao-login.loading .carregador-botao {
+          opacity: 1;
+        }
+
+        /* Divisor */
+        .divisor {
+          text-align: center;
+          margin: 24px 0;
+          position: relative;
+        }
+
+        .divisor::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 0;
+          right: 0;
+          height: 1px;
+          background: #e2e8f0;
+          transform: translateY(-50%);
+        }
+
+        .divisor span {
+          background: #ffffff;
+          color: #64748b;
+          padding: 0 20px;
+          font-size: 13px;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Links de Navegação (Voltar Login) */
+        .voltar-login {
+          text-align: center;
+          color: #64748b;
+          font-size: 14px;
+          margin-bottom: 24px;
+        }
+
+        .voltar-login u {
+          color: #6a25eb;
+          cursor: pointer;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        .voltar-login u:hover {
+          text-decoration: underline;
+        }
+
+        /* Opções de Login Social */
+        .opcoes-social {
+          display: flex;
+          flex-direction: row;
+          gap: 12px;
+          margin-bottom: 24px;
+          justify-content: space-between;
+        }
+
+        .botao-social {
+          background: #f8fafc;
+          border: 2px solid #e2e8f0;
+          border-radius: 8px;
+          padding: 14px;
+          color: #475569;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-grow: 1;
+        }
+
+        .botao-social:hover {
+          background: #ffffff;
+          border-color: #cbd5e1;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .icone-social {
+          font-size: 20px;
+        }
+
+        /* Estilos de Cores Específicas para os Botões Sociais */
+        .google-btn i {
+          color: #db4437;
+        }
+
+        .github-btn i {
+          color: #333;
+        }
+
+        .linkedin-btn i {
+          color: #0077b5;
+        }
+
+        .twitter-btn i {
+          color: #1da1f2;
+        }
+
+        .google-btn:hover {
+          border-color: #db4437;
+        }
+
+        .github-btn:hover {
+          border-color: #333;
+        }
+
+        .linkedin-btn:hover {
+          border-color: #0077b5;
+        }
+
+        .twitter-btn:hover {
+          border-color: #1da1f2;
+        }
+
+
+        /* Responsivo para Dispositivos Móveis */
+        @media (max-width: 480px) {
+          body {
+            padding: 16px;
+          }
+
+          .card-login {
+            padding: 28px;
+            border-radius: 30px;
+          }
+
+          .card-login::before {
+            border-radius: 10px 10px 0 0;
+          }
+
+          .cabecalho-login h2 {
+            font-size: 1.625rem;
+          }
+
+          .opcoes-formulario {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+          }
+
+          .opcoes-social {
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+
+          .botao-social {
+            flex-basis: calc(50% - 4px);
+            padding: 12px;
+          }
+
+          .links-rodape {
+            font-size: 11px;
+          }
+
+          /* Ajustes ITI em Mobile */
+          .input-telefone-global .iti input {
+            padding-left: 90px !important;
+          }
+
+          .input-telefone-global .campo-entrada label {
+            left: 90px;
+          }
+
+          .input-telefone-global .campo-entrada input:focus+.label-telefone,
+          .input-telefone-global .campo-entrada input:valid+.label-telefone,
+          .input-telefone-global .campo-entrada input:not(:placeholder-shown)+.label-telefone {
+            left: 85px;
+            /* Ajuste fino */
+          }
+
+        }

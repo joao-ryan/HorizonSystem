@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+/* --- Reset e Estilos Globais da Base Anterior --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  min-height: 100vh;
+}
+
+/* --- Wrapper do Conteúdo Principal (Ao lado da Sidebar) --- */
+.content-wrapper {
+  /* Alinha com a sidebar */
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  min-height: 100vh;
+}
+
+/* --- Container Principal de Conteúdo --- */
+.container,
+.container-arquivo {
+  background-color: #fbfcff;
+  width: 100%;
+  margin: 0 auto 30px;
+  /* Espaçamento entre os containers */
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+/* --- Títulos e Descrições --- */
+.titulo-principal {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 5px;
+}
+
+.descricao {
+  color: #6b7280;
+  margin-bottom: 35px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* --- Cartões de Relatórios (Adaptação da Seção .stats) --- */
+.cards-relatorios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.cards-relatorios .card {
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  text-align: left;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+  /* Altura mínima para padronizar */
+}
+
+/* Efeito de destaque no hover (similar ao anterior) */
+.cards-relatorios .card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cards-relatorios .card:hover::before {
+  opacity: 1;
+}
+
+.cards-relatorios .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Estilo do Ícone no Card */
+.cards-relatorios .icone {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  /* Ícone azul/roxo como destaque */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.cards-relatorios .card:hover .icone {
+  transform: scale(1.1);
+}
+
+.cards-relatorios .info h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.cards-relatorios .info p {
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  /* Permite que o parágrafo ocupe o espaço extra */
+}
+
+/* --- Botão de Baixar Relatório (.btn-baixar) --- */
+.btn-baixar {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  /* Cor Verde para Ação de Download */
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-baixar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* --- Botão de Upload de Arquivo (.btn-upload) --- */
+.btn-upload {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  /* Cor Laranja para Ação de Upload */
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-upload:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+/* --- Seção de Informação Extra --- */
+.info-extra {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background-color: #eef2ff;
+  /* Fundo suavemente azul */
+  border: 1px solid #c7d2fe;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.info-extra i {
+  font-size: 1.5rem;
+  color: #667eea;
+  /* Ícone na cor primária */
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info-extra p {
+  font-size: 0.9rem;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* --- Linha de Separação --- */
+hr {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), #d1d5db, rgba(0, 0, 0, 0));
+  margin: 40px auto;
+  width: 90%;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 1200px) {
+  .content-wrapper {
+    margin-left: 80px;
+    /* Ajusta a margem para sidebar fechada ou menor */
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    margin-left: 0;
+    /* Remove a margem para tela cheia em mobile */
+    padding: 10px;
+  }
+
+  .container,
+  .container-arquivo {
+    padding: 1.5rem;
+  }
+
+  .titulo-principal {
+    font-size: 1.8rem;
+  }
+
+  .cards-relatorios {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-relatorios .card {
+    min-height: auto;
+  }
+}

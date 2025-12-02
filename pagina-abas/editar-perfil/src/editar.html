@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Perfil - Horizon RH</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="/Horizon-frontend/global.css">
+
+  <link rel="stylesheet" href="/Horizon-frontend/pagina-abas/editar-perfil/css/editar.css">
+  <link rel="stylesheet" href="/Horizon-frontend/menu-lateral/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+  <!-- Navbar Global -->
+  <nav id="navbar-container"></nav>
+  <link rel="stylesheet" href="/Horizon-frontend/navbar/index.css">
+  <script src="/Horizon-frontend/navbar/index.js"></script>
+
+  <aside class="sidebar" id="sidebar">
+
+    <header class="sidebar-header">
+      <div class="logo-container">
+        <i class="bi bi-kanban" id="logo-symbol"></i>
+        <span class="logo-text">Horizon</span>
+      </div>
+    </header>
+
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar no sistema...">
+    </div>
+
+    <nav class="main-menu">
+      <ul>
+        <li class="active">
+          <a href="/Horizon-frontend/pagina-abas/comunicados/index.html">
+            <i class="fas fa-bullhorn"></i> <span>Comunicados</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="/Horizon-frontend/pagina-abas/feedbacks/src/feedback.html">
+            <i class="fas fa-comments"></i> <span>Todos os Feedbacks</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="/Horizon-frontend/pagina-abas/relatorios/src/relatorios.html">
+            <i class="fas fa-file-alt"></i> <span>Relatórios</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="/Horizon-frontend/pagina-abas/usuarios/src/usuarios.html">
+            <i class="fas fa-user-friends"></i> <span>Usuários</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="/Horizon-frontend/pagina-abas/PDI/src/pdi.html">
+            <i class="fas fa-bullseye"></i> <span>PDI</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="/Horizon-frontend/pagina-abas/meu-feedback/src/meufeedback.html">
+            <i class="fas fa-comment-dots"></i> <span>Meu Feedback</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="/Horizon-frontend/pagina-abas/editar-perfil/src/editar.html">
+            <i class="fas fa-user-cog"></i> <span>Editar Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="separator"></div>
+
+    <footer class="sidebar-footer">
+
+      <div class="config-item">
+        <a href="#">
+          <i class="fas fa-cogs"></i> <span>Configurações</span>
+        </a>
+      </div>
+
+      <div class="theme-switch-container">
+        <i class="fas fa-moon"></i>
+        <span class="theme-text">Dark Mode</span>
+
+        <label class="switch">
+          <input type="checkbox" id="dark-mode-toggle" checked>
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+    </footer>
+  </aside>
+
+  <div class="main-content-wrapper">
+    <div class="container-perfil">
+
+      <h1><i class="bi bi-person-gear"></i> Configurações de Perfil – Horizon RH</h1>
+      <p class="subtitle">
+        Sua conta está vinculada ao sistema corporativo da empresa Horizon.
+        Aqui você pode gerenciar informações pessoais, profissionais, segurança, acessos e preferências.
+      </p>
+
+      <hr>
+
+      <nav>
+        <button onclick="abrirAba('pessoal', this)" class="ativa"><i class="bi bi-person"></i> Dados Pessoais</button>
+        <button onclick="abrirAba('profissional', this)"><i class="bi bi-briefcase"></i> Profissional</button>
+        <button onclick="abrirAba('seguranca', this)"><i class="bi bi-shield-lock"></i> Segurança</button>
+        <button onclick="abrirAba('preferencias', this)"><i class="bi bi-gear"></i> Preferências</button>
+        <button onclick="abrirAba('acessos', this)"><i class="bi bi-key"></i> Acessos & Permissões</button>
+        <button onclick="abrirAba('documentos', this)"><i class="bi bi-folder"></i> Documentos</button>
+        <button onclick="abrirAba('atividade', this)"><i class="bi bi-clock-history"></i> Registro de Atividade</button>
+      </nav>
+
+      <hr>
+
+      <!-- ABA: Dados Pessoais -->
+      <section id="pessoal" class="aba">
+        <h2><i class="bi bi-person"></i> Informações Pessoais</h2>
+        <p>Informações básicas da sua conta usadas para identificação no sistema.</p>
+
+        <img id="photoPreview" src="/Horizon-frontend/pagina-abas/editar-perfil/img/proxy-image" alt="Foto de Perfil"
+          width="130" height="130">
+
+        <label for="photoInput">Foto de Perfil</label>
+        <input type="file" id="photoInput" accept="image/*">
+
+        <label for="nome">Nome Completo</label>
+        <input id="nome" type="text" value="João da Silva">
+
+        <label for="nascimento">Data de Nascimento</label>
+        <input id="nascimento" type="date" value="1990-01-01">
+
+        <label for="cpf">CPF</label>
+        <input id="cpf" type="text" value="000.000.000-00">
+
+        <label for="email">Email Corporativo</label>
+        <input id="email" type="email" value="joao.silva@horizon.com">
+
+        <label for="emailRecuperacao">Email Pessoal (recuperação)</label>
+        <input id="emailRecuperacao" type="email">
+
+        <label for="telefone">Telefone</label>
+        <input id="telefone" type="text">
+
+        <label for="endereco">Endereço Completo</label>
+        <input id="endereco" type="text">
+      </section>
+
+      <!-- ABA: Profissional -->
+      <section id="profissional" class="aba aba-oculta">
+        <h2><i class="bi bi-briefcase"></i> Informações Profissionais</h2>
+        <p>Dados vinculados ao seu cargo, identificação interna e estrutura corporativa.</p>
+
+        <label for="cargo">Cargo</label>
+        <input id="cargo" type="text" value="Analista de RH Sênior">
+
+        <label for="setor">Setor</label>
+        <input id="setor" type="text" value="Recursos Humanos">
+
+        <label for="matricula">Matrícula / ID Interno</label>
+        <input id="matricula" type="text" value="RH98765">
+
+        <label for="status">Status Contratual</label>
+        <select id="status">
+          <option value="ativo" selected>Ativo</option>
+          <option value="ferias">Em Férias</option>
+          <option value="afastado">Afastado</option>
+          <option value="inativo">Inativo</option>
+        </select>
+
+        <h3><i class="bi bi-people"></i> Estrutura Organizacional</h3>
+        <label for="gestor">Gestor Direto</label>
+        <input id="gestor" type="text" value="Maria Aparecida">
+
+        <label for="custo">Centro de Custo</label>
+        <input id="custo" type="text" value="5003 - RH">
+
+        <label for="unidade">Unidade / Filial</label>
+        <input id="unidade" type="text" value="Sede São Paulo">
+      </section>
+
+      <!-- ABA: Segurança -->
+      <section id="seguranca" class="aba aba-oculta">
+        <h2><i class="bi bi-shield-lock"></i> Segurança da Conta</h2>
+        <p>Gerencie sua senha, autenticação e recuperação de acesso.</p>
+
+        <label for="senha">Nova Senha</label>
+        <input id="senha" type="password">
+
+        <label for="confirmarSenha">Confirmar Senha</label>
+        <input id="confirmarSenha" type="password">
+
+        <h3><i class="bi bi-phone"></i> Autenticação em Duas Etapas</h3>
+        <select>
+          <option>Desativada</option>
+          <option>SMS</option>
+          <option>Email</option>
+          <option selected>Aplicativo Autenticador</option>
+        </select>
+
+        <h3><i class="bi bi-shield-exclamation"></i> Alertas de Segurança</h3>
+        <ul>
+          <li>Último login: 24/01/2025 18:42 (Windows 10)</li>
+          <li>Último dispositivo usado: Fortaleza - CE</li>
+          <li>Tentativa de login frustrada: 23/01/2025 09:10</li>
+        </ul>
+      </section>
+
+      <!-- ABA: Preferências -->
+      <section id="preferencias" class="aba aba-oculta">
+        <h2><i class="bi bi-gear"></i> Preferências do Sistema</h2>
+        <p>Defina idioma, tema visual e notificações.</p>
+
+        <label for="tema">Tema</label>
+        <select id="tema">
+          <option value="claro" selected>Claro</option>
+          <option value="escuro">Escuro</option>
+          <option value="automatico">Automático</option>
+        </select>
+
+        <label for="idioma">Idioma</label>
+        <select id="idioma">
+          <option value="pt" selected>Português (Brasil)</option>
+          <option value="en">Inglês (EUA)</option>
+          <option value="es">Espanhol</option>
+        </select>
+
+        <label for="notificacoes">Notificações</label>
+        <select id="notificacoes">
+          <option value="on" selected>Ativadas</option>
+          <option value="off">Desativadas</option>
+        </select>
+      </section>
+
+      <!-- ABA: Acessos -->
+      <section id="acessos" class="aba aba-oculta">
+        <h2><i class="bi bi-key"></i> Acessos & Permissões</h2>
+        <p>Controle de permissões internas e escopos do usuário dentro do RH.</p>
+
+        <label>Nível de Acesso</label>
+        <select>
+          <option>Colaborador</option>
+          <option selected>Gestor</option>
+          <option>RH</option>
+          <option>Administrador</option>
+        </select>
+
+        <h3><i class="bi bi-ui-checks-grid"></i> Permissões Liberadas</h3>
+        <ul>
+          <li><i class="bi bi-check-circle-fill"></i> Acessar autoatendimento</li>
+          <li><i class="bi bi-check-circle-fill"></i> Visualizar contracheques</li>
+          <li><i class="bi bi-check-circle-fill"></i> Atualizar dados pessoais</li>
+          <li><i class="bi bi-check-circle-fill"></i> Solicitar férias</li>
+          <li><i class="bi bi-check-circle-fill"></i> Aprovar solicitações (Gestor)</li>
+        </ul>
+      </section>
+
+      <!-- ABA: Documentos -->
+      <section id="documentos" class="aba aba-oculta">
+        <h2><i class="bi bi-folder"></i> Documentos do Colaborador</h2>
+        <p>Documentos armazenados no sistema, enviados pelo RH ou pelo próprio funcionário.</p>
+
+        <ul>
+          <li><i class="bi bi-file-earmark-text"></i> Contrato de Trabalho (Ver PDF)</li>
+          <li><i class="bi bi-file-earmark-medical"></i> ASO – Atestado Ocupacional (Ver PDF)</li>
+          <li><i class="bi bi-file-earmark-person"></i> Documentos Pessoais (Ver PDF)</li>
+          <li><i class="bi bi-file-earmark-check"></i> Termos de Uso e Política de Privacidade (Ver PDF)</li>
+        </ul>
+
+        <label>Enviar novo documento</label>
+        <input type="file">
+      </section>
+
+      <!-- ABA: Registro de Atividade -->
+      <section id="atividade" class="aba aba-oculta">
+        <h2><i class="bi bi-clock-history"></i> Registro de Atividade</h2>
+        <p>Histórico de ações feitas dentro do sistema para auditoria interna.</p>
+
+        <ul>
+          <li>24/01/2025 - Login realizado (18:42)</li>
+          <li>23/01/2025 - Dados pessoais atualizados</li>
+          <li>20/01/2025 - Download de contracheque</li>
+          <li>19/01/2025 - Solicitação de férias enviada</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <div class="actions">
+        <button onclick="abrirModal()"><i class="bi bi-check-lg"></i> Salvar Alterações</button>
+        <button onclick="restaurarOriginal()"><i class="bi bi-arrow-counterclockwise"></i> Restaurar</button>
+      </div>
+
+      <div id="modalConfirmacao" class="modal">
+        <div class="modal-content">
+          <p>Deseja realmente salvar as alterações?</p>
+          <button onclick="salvar()"><i class="bi bi-check2"></i> Confirmar</button>
+          <button onclick="fecharModal()"><i class="bi bi-x"></i> Cancelar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/Horizon-frontend/pagina-abas/editar-perfil/js/editar.js"></script>
+</body>
+
+</html>

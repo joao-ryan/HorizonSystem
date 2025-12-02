@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Conta | Horizon</title>
+  <link rel="stylesheet" href="style/register.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
+</head>
+
+<body>
+  <div class="container-login">
+    <div class="card-login">
+      <div class="cabecalho-login">
+        <div class="logo">
+          <i class="bi bi-kanban"></i>
+          <span>Horizon</span>
+        </div>
+        <h2>Crie Sua Conta</h2>
+        <p>Preencha os dados abaixo para se juntar à nossa plataforma corporativa.</p>
+      </div>
+
+      <form class="form-login" id="registerForm" novalidate>
+        <div class="grupo-formulario">
+          <div class="campo-entrada">
+            <i class="bi bi-person icone-entrada"></i>
+            <input type="text" id="nomeCompleto" name="nomeCompleto" required autocomplete="name">
+            <label for="nomeCompleto">Nome Completo</label>
+            <span class="borda-entrada"></span>
+          </div>
+          <span class="mensagem-erro" id="nomeCompletoError"></span>
+        </div>
+
+        <div class="grupo-formulario">
+          <div class="campo-entrada">
+            <i class="bi bi-envelope icone-entrada"></i>
+            <input type="email" id="email" name="email" required autocomplete="email">
+            <label for="email">E-mail Corporativo</label>
+            <span class="borda-entrada"></span>
+          </div>
+          <span class="mensagem-erro" id="emailError"></span>
+        </div>
+
+        <div class="grupo-formulario">
+          <div class="campo-entrada input-telefone-global">
+            <i class="bi bi-phone icone-entrada icone-telefone-fixo"></i>
+            <input type="tel" id="telefone" name="telefone" required>
+            <span class="borda-entrada borda-telefone"></span>
+          </div>
+          <span class="mensagem-erro" id="telefoneError"></span>
+        </div>
+
+        <div class="grupo-formulario">
+          <div class="campo-entrada campo-senha">
+            <i class="bi bi-lock icone-entrada"></i>
+            <input type="password" id="password" name="password" required autocomplete="new-password">
+            <label for="password">Senha</label>
+            <button type="button" class="alternador-senha" id="passwordToggle"
+              aria-label="Alternar visibilidade da senha">
+              <span class="icone-alternar"></span>
+            </button>
+            <span class="borda-entrada"></span>
+          </div>
+          <span class="mensagem-erro" id="passwordError"></span>
+        </div>
+
+        <div class="grupo-formulario">
+          <div class="campo-entrada campo-senha">
+            <i class="bi bi-shield-lock icone-entrada"></i>
+            <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="new-password">
+            <label for="confirmPassword">Repetir Senha</label>
+            <button type="button" class="alternador-senha" id="confirmPasswordToggle"
+              aria-label="Alternar visibilidade da senha de confirmação">
+              <span class="icone-alternar"></span>
+            </button>
+            <span class="borda-entrada"></span>
+          </div>
+          <span class="mensagem-erro" id="confirmPasswordError"></span>
+        </div>
+
+        <div class="opcoes-formulario">
+          <div class="lembrar-wrapper">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms" class="label-checkbox">
+              <span class="custom-checkbox"></span>
+              Eu concordo com os <a href="#" class="link-termos">Termos</a> e <a href="#"
+                class="link-termos">Privacidade</a>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="botao-login">
+          <span class="texto-botao">Cadastrar</span>
+          <span class="carregador-botao"></span>
+        </button>
+      </form>
+
+      <div class="voltar-login">
+        <span>Já tem uma conta? <a href="/Horizon-frontend/login-autentic/index.html">Faça login</a></span>
+      </div>
+
+      <div class="divisor">
+        <span>ou se registrar com</span>
+      </div>
+
+      <div class="opcoes-social">
+        <button type="button" class="botao-social google-btn" aria-label="Registro com Google">
+          <i class="bi bi-google icone-social"></i>
+        </button>
+        <button type="button" class="botao-social github-btn" aria-label="Registro com GitHub">
+          <i class="bi bi-github icone-social"></i>
+        </button>
+        <button type="button" class="botao-social linkedin-btn" aria-label="Registro com LinkedIn">
+          <i class="bi bi-linkedin icone-social"></i>
+        </button>
+        <button type="button" class="botao-social twitter-btn" aria-label="Registro com Twitter">
+          <i class="bi bi-twitter icone-social"></i>
+        </button>
+      </div>
+
+      <div class="links-rodape">
+        <a href="#" class="link-rodape">Política de Privacidade</a>
+        <span class="separador">•</span>
+        <a href="#" class="link-rodape">Termos de Serviço</a>
+        <span class="separador">•</span>
+        <a href="#" class="link-rodape">Suporte</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
+
+  <script>
+    // Inicialização da biblioteca de telefone
+    const input = document.querySelector("#telefone");
+    if (input) {
+      window.intlTelInput(input, {
+        separateDialCode: true,
+        initialCountry: "auto",
+        geoIpLookup: function (success, failure) {
+          success("br"); // Define o país inicial como Brasil para este exemplo
+        },
+        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"
+      });
+    }
+  </script>
+  <script src="js/register.js"></script>
+  <script src="../questionario-dados/js/checkProfileAndRedirect.js"></script>
+</body>
+
+</html>

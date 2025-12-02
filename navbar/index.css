@@ -1,0 +1,219 @@
+/* --- Horizon Navbar CSS --- */
+:root {
+  --nav-bg: #ffffff;
+  --nav-height: 70px;
+  --nav-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  --nav-text: #2d3436;
+  --nav-accent: #6c5ce7;
+  --nav-hover: #f1f2f6;
+}
+
+.horizon-navbar {
+  width: 100%;
+  height: var(--nav-height);
+  background: var(--nav-bg);
+  box-shadow: var(--nav-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Left Section */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--nav-accent);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.navbar-brand i {
+  font-size: 1.5rem;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+}
+
+.navbar-links a {
+  color: #b2bec3;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.navbar-links .link-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.navbar-links a:hover {
+  color: var(--nav-accent);
+  background: var(--nav-hover);
+}
+
+.navbar-links a:hover .link-text {
+  opacity: 1;
+  max-width: 150px;
+}
+
+/* Center Section */
+.navbar-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.btn-dashboard {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-dashboard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* Right Section */
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  position: relative;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.user-profile:hover {
+  background: var(--nav-hover);
+}
+
+.user-info {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--nav-text);
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: #636e72;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--nav-accent);
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dropdown */
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  width: 200px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 0.5rem;
+  display: none;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+.user-profile:hover .profile-dropdown {
+  display: flex;
+}
+
+.profile-dropdown a {
+  text-decoration: none;
+  color: var(--nav-text);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.profile-dropdown a:hover {
+  background: var(--nav-hover);
+  color: var(--nav-accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .user-info {
+    display: none;
+  }
+
+  .navbar-center {
+    position: static;
+    transform: none;
+  }
+
+  .horizon-navbar {
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+}

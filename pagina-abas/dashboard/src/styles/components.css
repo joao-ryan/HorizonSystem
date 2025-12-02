@@ -1,0 +1,238 @@
+/* --- components.css --- */
+/* Estilos de Componentes - Redesign "Corporate" */
+
+/* Cards Genéricos */
+.kpi-card,
+.chart-card,
+.table-card,
+.activity-card {
+  background: var(--color-bg-card);
+  border-radius: var(--border-radius-card);
+  padding: 25px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+}
+
+/* --- KPI Cards (Estilo Específico da Imagem) --- */
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 220px;
+  /* Altura fixa para uniformidade */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Topo do Card: Ícone e Label */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.icon-box.green {
+  background-color: var(--color-green);
+}
+
+.icon-box.red {
+  background-color: var(--color-red);
+}
+
+.icon-box.blue {
+  background-color: var(--color-blue);
+}
+
+.icon-box.orange {
+  background-color: var(--color-orange);
+}
+
+.card-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Valor Principal */
+.card-value h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  /* Extra bold */
+  color: var(--color-text-main);
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+/* Barra de Progresso */
+.card-progress {
+  margin-bottom: 15px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #f1f2f6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.progress-fill.green {
+  background-color: var(--color-green);
+}
+
+.progress-fill.red {
+  background-color: var(--color-red);
+}
+
+.progress-fill.blue {
+  background-color: var(--color-blue);
+}
+
+.progress-fill.orange {
+  background-color: var(--color-orange);
+}
+
+/* Rodapé do Card */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.percentage {
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.comparison {
+  color: #b2bec3;
+}
+
+.trend {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trend.green {
+  color: var(--color-green);
+}
+
+/* --- Botões do Header --- */
+.btn-action {
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--border-radius-btn);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-action:hover {
+  opacity: 0.9;
+}
+
+.btn-blue {
+  background-color: var(--color-blue);
+}
+
+.btn-green {
+  background-color: var(--color-green);
+}
+
+.period-select {
+  padding: 10px 15px;
+  border: 1px solid #dfe6e9;
+  border-radius: var(--border-radius-btn);
+  background-color: #fff;
+  color: var(--color-text-main);
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+/* --- Gráficos --- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.card-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dfe6e9;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  background: #f1f2f6;
+  color: var(--color-blue);
+}
+
+.btn-icon.purple {
+  background-color: var(--color-purple);
+  color: #fff;
+  border: none;
+}
+
+.chart-body {
+  position: relative;
+  height: 350px;
+  width: 100%;
+}
